@@ -164,175 +164,347 @@ nav button { background: transparent; border: 0; border-radius: 12px; color: var
 nav button svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 nav button[aria-selected="true"] { color: var(--cur); background: var(--surface-2); }
 @media (prefers-reduced-motion: no-preference) { .radar polygon { transition: all .25s ease; } .bar .c, .bar .g { transition: all .25s ease; } }
-</style>
 
+/* settings */
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.gear { width: 44px; height: 44px; margin-top: 8px; flex: none; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); display: grid; place-items: center; cursor: pointer; }
+.gear svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.gear[aria-pressed="true"] { color: var(--cur); border-color: var(--cur); }
+.set-block { display: flex; flex-direction: column; gap: 10px; }
+.set-block + .set-block { margin-top: 22px; }
+select { appearance: auto; }
+</style>
 </head>
 <body>
 <main>
-  <header>
-    <h1>Колесо балансу</h1>
-    <p class="sub" id="date"></p>
+  <header class="top">
+    <div>
+      <h1 data-i18n="app.title"></h1>
+      <p class="sub" id="date"></p>
+    </div>
+    <button class="gear" id="gear" type="button" aria-pressed="false" data-i18n-aria="set.title"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   </header>
 
   <section class="tab" id="tab-balance">
     <div class="card">
-      <div class="legend"><span><i></i>Зараз</span><span><i class="t"></i>Ціль</span></div>
-      <svg class="radar" id="radar" viewBox="0 0 400 350" role="img" aria-label="Радарна діаграма: поточний рівень і ціль по сферах життя"></svg>
+      <div class="legend"><span><i></i><span data-i18n="legend.now"></span></span><span><i class="t"></i><span data-i18n="legend.goal"></span></span></div>
+      <svg class="radar" id="radar" viewBox="0 0 400 350" role="img" data-i18n-aria="radar.aria"></svg>
     </div>
     <div class="tiles">
-      <div class="tile cur"><b id="avgCur">0</b><span>зараз, середнє</span></div>
-      <div class="tile tgt"><b id="avgTgt">0</b><span>ціль, середнє</span></div>
-      <div class="tile"><b id="gapSum">0</b><span>загальний розрив</span></div>
+      <div class="tile cur"><b id="avgCur">0</b><span data-i18n="tile.avgNow"></span></div>
+      <div class="tile tgt"><b id="avgTgt">0</b><span data-i18n="tile.avgTarget"></span></div>
+      <div class="tile"><b id="gapSum">0</b><span data-i18n="tile.gap"></span></div>
     </div>
     <div class="card">
-      <h2>Що підтягнути в першу чергу</h2>
+      <h2 data-i18n="needs.title"></h2>
       <div id="needs"></div>
     </div>
   </section>
 
   <section class="tab" id="tab-rate" hidden>
     <div class="card">
-      <h2>Оціни від 0 до 10</h2>
-      <p class="sub" style="margin:-4px 0 14px">«Зараз» — де ти є. «Ціль» — де хочеш бути.</p>
+      <h2 data-i18n="rate.title"></h2>
+      <p class="sub" style="margin:-4px 0 14px" data-i18n="rate.hint"></p>
       <div id="sliders"></div>
-      <h2 style="margin-top:24px">Тема</h2>
-      <div class="seg" id="themeSeg">
-        <button type="button" data-theme-set="auto" aria-pressed="true">Авто</button>
-        <button type="button" data-theme-set="dark" aria-pressed="false">Темна</button>
-        <button type="button" data-theme-set="light" aria-pressed="false">Світла</button>
-      </div>
-      <h2 style="margin-top:24px">Мої дані</h2>
-      <p class="sub" style="margin:-4px 0 12px">Збережи копію, щоб не втратити оцінки, цілі й витрати, або перенести їх на інший телефон.</p>
-      <div class="two">
-        <button class="btn line" type="button" id="export">Зберегти копію</button>
-        <label class="btn line" for="importFile" style="display:flex;align-items:center;justify-content:center;text-align:center">Завантажити копію</label>
-      </div>
-      <input type="file" id="importFile" accept="application/json,.json" hidden>
-      <p class="sub" id="dataMsg" role="status" style="margin:10px 0 0"></p>
-      <button class="btn line" id="reset" style="margin-top:14px;width:100%">Скинути до прикладу</button>
     </div>
   </section>
 
   <section class="tab" id="tab-money" hidden>
     <div class="card">
-      <h2>Скільки в мене є</h2>
-      <div class="budget"><label for="budget">Бюджет, €</label><input type="number" id="budget" inputmode="decimal" min="0" step="1" placeholder="0"></div>
+      <h2 data-i18n="money.have"></h2>
+      <div class="budget"><label for="budget" data-i18n="money.budget"></label><input type="number" id="budget" inputmode="decimal" min="0" step="1" placeholder="0"></div>
       <div id="moneySum" style="margin-top:14px"></div>
     </div>
     <div class="card">
-      <h2>Що треба купити чи оплатити</h2>
+      <h2 data-i18n="money.itemsTitle"></h2>
       <div id="items"></div>
     </div>
     <form class="card form" id="itemForm">
-      <h2>Нова витрата</h2>
-      <input type="text" id="itemTitle" placeholder="Напр. зарядка для телефона" maxlength="60" autocomplete="off" required>
+      <h2 data-i18n="money.newTitle"></h2>
+      <input type="text" id="itemTitle" data-i18n-ph="money.namePh" maxlength="60" autocomplete="off" required>
       <div class="two">
-        <label><span>Від, €</span><input type="number" id="itemMin" inputmode="decimal" min="0" step="0.5" required></label>
-        <label><span>До, € (якщо діапазон)</span><input type="number" id="itemMax" inputmode="decimal" min="0" step="0.5"></label>
+        <label><span data-i18n="money.from"></span><input type="number" id="itemMin" inputmode="decimal" min="0" step="0.5" required></label>
+        <label><span data-i18n="money.to"></span><input type="number" id="itemMax" inputmode="decimal" min="0" step="0.5"></label>
       </div>
-      <label><span class="sub" style="display:block;margin-bottom:4px">Яка це сфера</span><select id="itemArea"></select></label>
-      <button class="btn" type="submit">Додати витрату</button>
+      <label><span class="sub" style="display:block;margin-bottom:4px" data-i18n="money.sphere"></span><select id="itemArea"></select></label>
+      <button class="btn" type="submit" data-i18n="money.add"></button>
     </form>
   </section>
 
   <section class="tab" id="tab-time" hidden>
     <div class="card">
-      <h2>Екранний час сьогодні</h2>
+      <h2 data-i18n="time.today"></h2>
       <div class="big" id="todayBig">—</div>
       <div class="bar" style="margin:8px 0"><div class="c" id="todayBar" style="width:0"></div></div>
       <p class="sub" id="todayNote" style="margin:0"></p>
     </div>
     <div class="card">
-      <h2>Записати час</h2>
-      <p class="sub" style="margin:-4px 0 12px">Відкрий Налаштування → Цифрове благополуччя, подивись загальний час і впиши сюди. Додаток не бачить, скільки ти сидиш в інших програмах, тому число вводиш сам.</p>
-      <label><span class="sub" style="display:block;margin-bottom:4px">День</span><input type="date" id="tDate" style="background:var(--surface-2);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;min-height:46px;width:100%"></label>
+      <h2 data-i18n="time.rec"></h2>
+      <p class="sub" style="margin:-4px 0 12px" data-i18n="time.recHint"></p>
+      <label><span class="sub" style="display:block;margin-bottom:4px" data-i18n="time.day"></span><input type="date" id="tDate" style="background:var(--surface-2);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;min-height:46px;width:100%"></label>
       <div class="two" style="margin-top:10px">
-        <label><span>Годин</span><input type="number" id="tH" inputmode="numeric" min="0" max="24" step="1"></label>
-        <label><span>Хвилин</span><input type="number" id="tM" inputmode="numeric" min="0" max="59" step="1"></label>
+        <label><span data-i18n="time.hours"></span><input type="number" id="tH" inputmode="numeric" min="0" max="24" step="1"></label>
+        <label><span data-i18n="time.minutes"></span><input type="number" id="tM" inputmode="numeric" min="0" max="59" step="1"></label>
       </div>
       <div class="two" style="margin-top:10px">
-        <button class="btn" type="button" id="saveTime">Зберегти</button>
-        <button class="btn line" type="button" id="clearTime">Стерти запис</button>
+        <button class="btn" type="button" id="saveTime" data-i18n="time.save"></button>
+        <button class="btn line" type="button" id="clearTime" data-i18n="time.clear"></button>
       </div>
     </div>
     <div class="card">
-      <h2>Останні 7 днів</h2>
-      <svg class="chart" id="weekChart" viewBox="0 0 340 190" role="img" aria-label="Екранний час за останні 7 днів"></svg>
+      <h2 data-i18n="time.week"></h2>
+      <svg class="chart" id="weekChart" viewBox="0 0 340 190" role="img" data-i18n-aria="time.chartAria"></svg>
       <div class="tiles small" style="margin-top:12px">
-        <div class="tile"><b id="tAvg">—</b><span>у середньому</span></div>
-        <div class="tile"><b id="tBest">—</b><span>найменше</span></div>
-        <div class="tile"><b id="tOk">—</b><span>днів у ліміті</span></div>
+        <div class="tile"><b id="tAvg">—</b><span data-i18n="time.avg"></span></div>
+        <div class="tile"><b id="tBest">—</b><span data-i18n="time.best"></span></div>
+        <div class="tile"><b id="tOk">—</b><span data-i18n="time.okDays"></span></div>
       </div>
       <p class="timehint sub" id="timeHint"></p>
     </div>
     <div class="card">
-      <h2>Ліміт на день</h2>
-      <div class="row" style="grid-template-columns:1fr 70px"><input type="range" id="limit" min="30" max="480" step="15" value="180" aria-label="Ліміт екранного часу на день"><output id="limitOut">3 г</output></div>
+      <h2 data-i18n="time.limit"></h2>
+      <div class="row" style="grid-template-columns:1fr 70px"><input type="range" id="limit" min="30" max="480" step="15" value="180" data-i18n-aria="time.limitAria"><output id="limitOut">3</output></div>
     </div>
   </section>
 
   <section class="tab" id="tab-goals" hidden>
     <form class="card form" id="goalForm">
-      <h2>Нова ціль</h2>
-      <input type="text" id="goalTitle" placeholder="Напр. бігати 3 рази на тиждень" maxlength="80" autocomplete="off" required>
+      <h2 data-i18n="goals.newTitle"></h2>
+      <input type="text" id="goalTitle" data-i18n-ph="goals.ph" maxlength="80" autocomplete="off" required>
       <select id="goalArea"></select>
-      <button class="btn" type="submit">Додати ціль</button>
+      <button class="btn" type="submit" data-i18n="goals.add"></button>
     </form>
     <div class="card">
-      <h2>Мої цілі <span id="goalCount"></span></h2>
+      <h2><span data-i18n="goals.mine"></span> <span id="goalCount"></span></h2>
       <div id="goals"></div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-settings" hidden>
+    <div class="card">
+      <div class="set-block">
+        <h2 data-i18n="set.lang"></h2>
+        <select id="langSel" data-i18n-aria="set.lang"></select>
+      </div>
+      <div class="set-block">
+        <h2 data-i18n="set.theme"></h2>
+        <div class="seg" id="themeSeg">
+          <button type="button" data-theme-set="auto" aria-pressed="true" data-i18n="set.themeAuto"></button>
+          <button type="button" data-theme-set="dark" aria-pressed="false" data-i18n="set.themeDark"></button>
+          <button type="button" data-theme-set="light" aria-pressed="false" data-i18n="set.themeLight"></button>
+        </div>
+      </div>
+      <div class="set-block">
+        <h2 data-i18n="set.data"></h2>
+        <p class="sub" style="margin:-4px 0 2px" data-i18n="set.dataHint"></p>
+        <div class="two">
+          <button class="btn line" type="button" id="export" data-i18n="set.export"></button>
+          <label class="btn line" for="importFile" style="display:flex;align-items:center;justify-content:center;text-align:center" data-i18n="set.import"></label>
+        </div>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+        <p class="sub" id="dataMsg" role="status" style="margin:0"></p>
+        <button class="btn line" id="reset" type="button" style="width:100%" data-i18n="set.reset"></button>
+      </div>
     </div>
   </section>
 </main>
 
 <nav><div role="tablist">
-  <button role="tab" data-tab="balance" aria-selected="true"><svg viewBox="0 0 24 24"><polygon points="12,3 20,9 17,19 7,19 4,9"/><polyline points="12,3 12,12 20,9 12,12 17,19 12,12 7,19 12,12 4,9"/></svg>Баланс</button>
-  <button role="tab" data-tab="rate" aria-selected="false"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/></svg>Оцінка</button>
-  <button role="tab" data-tab="money" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><line x1="6.5" y1="12" x2="6.6" y2="12"/><line x1="17.4" y1="12" x2="17.5" y2="12"/></svg>Гроші</button>
-  <button role="tab" data-tab="time" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><polyline points="12,7 12,12 15.5,14"/></svg>Час</button>
-  <button role="tab" data-tab="goals" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg>Цілі</button>
+  <button role="tab" data-tab="balance" aria-selected="true"><svg viewBox="0 0 24 24"><polygon points="12,3 20,9 17,19 7,19 4,9"/><polyline points="12,3 12,12 20,9 12,12 17,19 12,12 7,19 12,12 4,9"/></svg><span data-i18n="nav.balance"></span></button>
+  <button role="tab" data-tab="rate" aria-selected="false"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/></svg><span data-i18n="nav.rate"></span></button>
+  <button role="tab" data-tab="money" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><line x1="6.5" y1="12" x2="6.6" y2="12"/><line x1="17.4" y1="12" x2="17.5" y2="12"/></svg><span data-i18n="nav.money"></span></button>
+  <button role="tab" data-tab="time" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><polyline points="12,7 12,12 15.5,14"/></svg><span data-i18n="nav.time"></span></button>
+  <button role="tab" data-tab="goals" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg><span data-i18n="nav.goals"></span></button>
 </div></nav>
 
 <script>
+/* ---------- translations: [uk, ru, it, en] ---------- */
+const LANGS = ["uk", "ru", "it", "en"];
+const LOC = { uk: "uk-UA", ru: "ru-RU", it: "it-IT", en: "en-GB" };
+const NATIVE = { uk: "Українська", ru: "Русский", it: "Italiano", en: "English" };
+const D = {
+  "app.title": ["Колесо балансу", "Колесо баланса", "Ruota dell'equilibrio", "Balance Wheel"],
+  "nav.balance": ["Баланс", "Баланс", "Equilibrio", "Balance"],
+  "nav.rate": ["Оцінка", "Оценка", "Valutazione", "Rate"],
+  "nav.money": ["Гроші", "Деньги", "Soldi", "Money"],
+  "nav.time": ["Час", "Время", "Tempo", "Time"],
+  "nav.goals": ["Цілі", "Цели", "Obiettivi", "Goals"],
+  "legend.now": ["Зараз", "Сейчас", "Ora", "Now"],
+  "legend.goal": ["Ціль", "Цель", "Obiettivo", "Target"],
+  "radar.aria": ["Радарна діаграма: поточний рівень і ціль по сферах життя", "Радарная диаграмма: текущий уровень и цель по сферам жизни", "Grafico radar: livello attuale e obiettivo per area di vita", "Radar chart: current level and target for each life area"],
+  "tile.avgNow": ["зараз, середнє", "сейчас, среднее", "ora, media", "now, average"],
+  "tile.avgTarget": ["ціль, середнє", "цель, среднее", "obiettivo, media", "target, average"],
+  "tile.gap": ["загальний розрив", "общий разрыв", "divario totale", "total gap"],
+  "needs.title": ["Що підтягнути в першу чергу", "Что подтянуть в первую очередь", "Da migliorare per primo", "What to improve first"],
+  "needs.setGoal": ["Поставити ціль →", "Поставить цель →", "Imposta un obiettivo →", "Set a goal →"],
+  "needs.spend": ["Витрати на це: {x}", "Расходы на это: {x}", "Spese per questo: {x}", "Spending on this: {x}"],
+  "needs.allDone": ["Усі цілі досягнуто. Підніми планку на вкладці «Оцінка».", "Все цели достигнуты. Подними планку на вкладке «Оценка».", "Tutti gli obiettivi raggiunti. Alza l'asticella nella scheda «Valutazione».", "All targets reached. Raise the bar on the Rate tab."],
+  "rate.title": ["Оціни від 0 до 10", "Оцени от 0 до 10", "Valuta da 0 a 10", "Rate from 0 to 10"],
+  "rate.hint": ["«Зараз» — де ти є. «Ціль» — де хочеш бути.", "«Сейчас» — где ты есть. «Цель» — где хочешь быть.", "«Ora» è dove sei. «Obiettivo» è dove vuoi arrivare.", "“Now” is where you are. “Target” is where you want to be."],
+  "money.have": ["Скільки в мене є", "Сколько у меня есть", "Quanto ho", "What I have"],
+  "money.budget": ["Бюджет, €", "Бюджет, €", "Budget, €", "Budget, €"],
+  "money.owe": ["Треба ще оплатити", "Нужно ещё оплатить", "Ancora da pagare", "Still to pay"],
+  "money.left": ["Залишиться після всього", "Останется после всего", "Rimarrà dopo tutto", "Left after everything"],
+  "money.short": ["Не вистачає", "Не хватает", "Mancano", "Short by"],
+  "money.upTo": ["до {x}", "до {x}", "fino a {x}", "up to {x}"],
+  "money.exact": ["Суми точні.", "Суммы точные.", "Gli importi sono esatti.", "Amounts are exact."],
+  "money.range": ["Діапазон від найменших до найбільших сум.", "Диапазон от наименьших до наибольших сумм.", "Intervallo dagli importi minimi a quelli massimi.", "Range from the lowest to the highest amounts."],
+  "money.bySphere": ["По сферах", "По сферам", "Per area", "By area"],
+  "money.noSphere": ["Без сфери", "Без сферы", "Senza area", "No area"],
+  "money.itemsTitle": ["Що треба купити чи оплатити", "Что нужно купить или оплатить", "Cosa comprare o pagare", "What to buy or pay for"],
+  "money.empty": ["Список порожній. Додай першу витрату нижче.", "Список пуст. Добавь первый расход ниже.", "L'elenco è vuoto. Aggiungi la prima spesa qui sotto.", "The list is empty. Add your first expense below."],
+  "money.paid": ["Оплачено", "Оплачено", "Pagato", "Paid"],
+  "money.undo": ["Повернути", "Вернуть", "Annulla", "Undo"],
+  "money.newTitle": ["Нова витрата", "Новый расход", "Nuova spesa", "New expense"],
+  "money.namePh": ["Напр. зарядка для телефона", "Напр. зарядка для телефона", "Es. caricabatterie per il telefono", "E.g. phone charger"],
+  "money.from": ["Від, €", "От, €", "Da, €", "From, €"],
+  "money.to": ["До, € (якщо діапазон)", "До, € (если диапазон)", "A, € (se è un intervallo)", "To, € (if a range)"],
+  "money.sphere": ["Яка це сфера", "Какая это сфера", "A quale area appartiene", "Which area is this"],
+  "money.add": ["Додати витрату", "Добавить расход", "Aggiungi spesa", "Add expense"],
+  "common.delete": ["Видалити", "Удалить", "Elimina", "Delete"],
+  "time.today": ["Екранний час сьогодні", "Экранное время сегодня", "Tempo di schermo oggi", "Screen time today"],
+  "time.none": ["На сьогодні ще нічого не записано.", "На сегодня ещё ничего не записано.", "Per oggi non c'è ancora nulla.", "Nothing recorded for today yet."],
+  "time.within": ["У межах ліміту, лишилось {x}.", "В пределах лимита, осталось {x}.", "Entro il limite, restano {x}.", "Within the limit, {x} left."],
+  "time.over": ["Понад ліміт на {x}.", "Сверх лимита на {x}.", "Oltre il limite di {x}.", "{x} over the limit."],
+  "time.rec": ["Записати час", "Записать время", "Registra il tempo", "Log your time"],
+  "time.recHint": [
+    "Відкрий Налаштування → Цифрове благополуччя, подивись загальний час і впиши сюди. Додаток не бачить, скільки ти сидиш в інших програмах, тому число вводиш сам.",
+    "Открой Настройки → Цифровое благополучие, посмотри общее время и впиши сюда. Приложение не видит, сколько ты сидишь в других программах, поэтому число вводишь сам.",
+    "Apri Impostazioni → Benessere digitale, guarda il tempo totale e scrivilo qui. L'app non vede quanto usi le altre app, quindi inserisci il numero tu.",
+    "Open Settings → Digital Wellbeing, check your total screen time and enter it here. The app can't see how long you use other apps, so you type the number in yourself."
+  ],
+  "time.day": ["День", "День", "Giorno", "Day"],
+  "time.hours": ["Годин", "Часов", "Ore", "Hours"],
+  "time.minutes": ["Хвилин", "Минут", "Minuti", "Minutes"],
+  "time.save": ["Зберегти", "Сохранить", "Salva", "Save"],
+  "time.clear": ["Стерти запис", "Стереть запись", "Cancella", "Clear entry"],
+  "time.week": ["Останні 7 днів", "Последние 7 дней", "Ultimi 7 giorni", "Last 7 days"],
+  "time.chartAria": ["Екранний час за останні 7 днів", "Экранное время за последние 7 дней", "Tempo di schermo degli ultimi 7 giorni", "Screen time over the last 7 days"],
+  "time.avg": ["у середньому", "в среднем", "in media", "average"],
+  "time.best": ["найменше", "меньше всего", "minimo", "lowest"],
+  "time.okDays": ["днів у ліміті", "дней в лимите", "giorni nel limite", "days within limit"],
+  "time.of": ["{a} з {b}", "{a} из {b}", "{a} su {b}", "{a} of {b}"],
+  "time.hintOver": ["Середнє на {x} більше за ліміт.", "Среднее на {x} больше лимита.", "La media supera il limite di {x}.", "The average is {x} above the limit."],
+  "time.hintFew": ["Запиши хоча б 3 дні, і тут з'являться підказки.", "Запиши хотя бы 3 дня, и здесь появятся подсказки.", "Registra almeno 3 giorni e qui compariranno i suggerimenti.", "Log at least 3 days and tips will show up here."],
+  "time.hintOk": ["Ти в межах ліміту.", "Ты в пределах лимита.", "Sei entro il limite.", "You're within the limit."],
+  "time.limit": ["Ліміт на день", "Лимит на день", "Limite giornaliero", "Daily limit"],
+  "time.limitAria": ["Ліміт екранного часу на день", "Лимит экранного времени на день", "Limite giornaliero di tempo di schermo", "Daily screen time limit"],
+  "time.goalTitle": ["Екранний час до {x} на день", "Экранное время до {x} в день", "Tempo di schermo sotto {x} al giorno", "Screen time under {x} a day"],
+  "u.h": ["г", "ч", "h", "h"],
+  "u.m": ["хв", "мин", "min", "min"],
+  "u.axis": ["год", "ч", "h", "h"],
+  "goals.newTitle": ["Нова ціль", "Новая цель", "Nuovo obiettivo", "New goal"],
+  "goals.ph": ["Напр. бігати 3 рази на тиждень", "Напр. бегать 3 раза в неделю", "Es. correre 3 volte a settimana", "E.g. run 3 times a week"],
+  "goals.add": ["Додати ціль", "Добавить цель", "Aggiungi obiettivo", "Add goal"],
+  "goals.mine": ["Мої цілі", "Мои цели", "I miei obiettivi", "My goals"],
+  "goals.active": ["· {n} активних", "· активных: {n}", "· attivi: {n}", "· {n} active"],
+  "goals.empty": [
+    "Поки порожньо. Додай першу ціль вище або вибери зі списку потреб на вкладці «Баланс».",
+    "Пока пусто. Добавь первую цель выше или выбери из списка потребностей на вкладке «Баланс».",
+    "Ancora vuoto. Aggiungi il primo obiettivo qui sopra o sceglilo dall'elenco dei bisogni nella scheda «Equilibrio».",
+    "Nothing here yet. Add your first goal above or pick one from the needs list on the Balance tab."
+  ],
+  "goals.less": ["Менше прогресу", "Меньше прогресса", "Meno progresso", "Less progress"],
+  "goals.more": ["Більше прогресу", "Больше прогресса", "Più progresso", "More progress"],
+  "goals.done": ["Готово", "Готово", "Fatto", "Done"],
+  "goals.reopen": ["Відкрити", "Открыть", "Riapri", "Reopen"],
+  "set.title": ["Налаштування", "Настройки", "Impostazioni", "Settings"],
+  "set.lang": ["Мова", "Язык", "Lingua", "Language"],
+  "set.langAuto": ["Авто (мова телефона)", "Авто (язык телефона)", "Auto (lingua del telefono)", "Auto (phone language)"],
+  "set.theme": ["Тема", "Тема", "Tema", "Theme"],
+  "set.themeAuto": ["Авто", "Авто", "Auto", "Auto"],
+  "set.themeDark": ["Темна", "Тёмная", "Scuro", "Dark"],
+  "set.themeLight": ["Світла", "Светлая", "Chiaro", "Light"],
+  "set.data": ["Мої дані", "Мои данные", "I miei dati", "My data"],
+  "set.dataHint": [
+    "Збережи копію, щоб не втратити оцінки, цілі й витрати, або перенести їх на інший телефон.",
+    "Сохрани копию, чтобы не потерять оценки, цели и расходы, или перенести их на другой телефон.",
+    "Salva una copia per non perdere valutazioni, obiettivi e spese, o per trasferirli su un altro telefono.",
+    "Save a copy so you don't lose your ratings, goals and expenses, or to move them to another phone."
+  ],
+  "set.export": ["Зберегти копію", "Сохранить копию", "Salva copia", "Save a copy"],
+  "set.import": ["Завантажити копію", "Загрузить копию", "Carica copia", "Load a copy"],
+  "set.exported": ["Копію збережено у «Завантаження».", "Копия сохранена в «Загрузки».", "Copia salvata in «Download».", "Copy saved to Downloads."],
+  "set.imported": ["Копію завантажено.", "Копия загружена.", "Copia caricata.", "Copy loaded."],
+  "set.badFile": ["Це не схоже на файл копії. Обери файл balans-kopiya-….json.", "Это не похоже на файл копии. Выбери файл balans-kopiya-….json.", "Non sembra un file di copia. Scegli un file balans-kopiya-….json.", "This doesn't look like a backup file. Pick a balans-kopiya-….json file."],
+  "set.reset": ["Скинути до прикладу", "Сбросить к примеру", "Ripristina l'esempio", "Reset to example"],
+  "area.health": ["Здоров'я", "Здоровье", "Salute", "Health"],
+  "area.sport": ["Спорт", "Спорт", "Sport", "Sport"],
+  "area.money": ["Гроші", "Деньги", "Soldi", "Money"],
+  "area.career": ["Кар'єра", "Карьера", "Carriera", "Career"],
+  "area.people": ["Стосунки", "Отношения", "Relazioni", "Relationships"],
+  "area.growth": ["Розвиток", "Развитие", "Crescita", "Growth"],
+  "area.rest": ["Відпочинок", "Отдых", "Riposo", "Rest"],
+  "area.home": ["Побут", "Быт", "Casa", "Home"],
+  "goal.run": ["Бігати тричі на тиждень", "Бегать три раза в неделю", "Correre tre volte a settimana", "Run three times a week"],
+  "goal.save": ["Відкласти подушку на 3 місяці", "Отложить подушку на 3 месяца", "Mettere da parte 3 mesi di risparmi", "Save a 3-month cushion"],
+  "goal.offline": ["Один вихідний без телефону", "Один выходной без телефона", "Un giorno libero senza telefono", "One day off without my phone"]
+};
+
+/* ---------- state ---------- */
 const DEFAULT_AREAS = [
-  { id: "health", name: "Здоров'я", cur: 6, tgt: 9 },
-  { id: "sport", name: "Спорт", cur: 4, tgt: 8 },
-  { id: "money", name: "Гроші", cur: 5, tgt: 8 },
-  { id: "career", name: "Кар'єра", cur: 7, tgt: 9 },
-  { id: "people", name: "Стосунки", cur: 6, tgt: 8 },
-  { id: "growth", name: "Розвиток", cur: 5, tgt: 9 },
-  { id: "rest", name: "Відпочинок", cur: 3, tgt: 8 },
-  { id: "home", name: "Побут", cur: 6, tgt: 7 }
+  { id: "health", cur: 6, tgt: 9 }, { id: "sport", cur: 4, tgt: 8 }, { id: "money", cur: 5, tgt: 8 }, { id: "career", cur: 7, tgt: 9 },
+  { id: "people", cur: 6, tgt: 8 }, { id: "growth", cur: 5, tgt: 9 }, { id: "rest", cur: 3, tgt: 8 }, { id: "home", cur: 6, tgt: 7 }
 ];
 const DEFAULT_GOALS = [
-  { id: 1, title: "Бігати тричі на тиждень", area: "sport", progress: 30, done: false },
-  { id: 2, title: "Відкласти подушку на 3 місяці", area: "money", progress: 55, done: false },
-  { id: 3, title: "Один вихідний без телефону", area: "rest", progress: 0, done: false }
+  { id: 1, titleKey: "goal.run", area: "sport", progress: 30, done: false },
+  { id: 2, titleKey: "goal.save", area: "money", progress: 55, done: false },
+  { id: 3, titleKey: "goal.offline", area: "rest", progress: 0, done: false }
 ];
+const DEFAULT_MONEY = { budget: 0, items: [] };
+const clone = (o) => JSON.parse(JSON.stringify(o));
 let state;
 try { state = JSON.parse(localStorage.getItem("balance-v1")); } catch (e) { state = null; }
-if (!state || !Array.isArray(state.areas) || !Array.isArray(state.goals)) {
-  state = { areas: JSON.parse(JSON.stringify(DEFAULT_AREAS)), goals: JSON.parse(JSON.stringify(DEFAULT_GOALS)) };
-}
-const DEFAULT_MONEY = { budget: 0, items: [] };
-if (!state.money) state.money = JSON.parse(JSON.stringify(DEFAULT_MONEY));
+if (!state || !Array.isArray(state.areas) || !Array.isArray(state.goals)) state = { areas: clone(DEFAULT_AREAS), goals: clone(DEFAULT_GOALS) };
+if (!state.money) state.money = clone(DEFAULT_MONEY);
 if (!state.screen) state.screen = { limit: 180, days: {} };
 if (!state.theme) state.theme = "auto";
+if (!state.lang) state.lang = "auto";
+function save() { try { localStorage.setItem("balance-v1", JSON.stringify(state)); } catch (e) {} }
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* ---------- language ---------- */
+function resolveLang() {
+  const l = state.lang || "auto";
+  if (LANGS.includes(l)) return l;
+  const list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+  for (const x of list) { const p = String(x).slice(0, 2).toLowerCase(); if (LANGS.includes(p)) return p; }
+  return "en";
+}
+let LANG = resolveLang();
+function t(key, p) {
+  const row = D[key]; let s = row ? row[LANGS.indexOf(LANG)] : key;
+  if (s == null) s = row[3];
+  return p ? s.replace(/\{(\w+)\}/g, (m, k) => (k in p ? p[k] : m)) : s;
+}
+function areaName(id) {
+  if (D["area." + id]) return t("area." + id);
+  const a = state.areas.find((x) => x.id === id); return a && a.name ? a.name : "";
+}
+const gtitle = (g) => (g.titleKey ? t(g.titleKey) : g.title);
+function applyI18n() {
+  document.documentElement.lang = LANG; document.title = t("app.title");
+  document.querySelectorAll("[data-i18n]").forEach((e) => (e.textContent = t(e.dataset.i18n)));
+  document.querySelectorAll("[data-i18n-ph]").forEach((e) => (e.placeholder = t(e.dataset.i18nPh)));
+  document.querySelectorAll("[data-i18n-aria]").forEach((e) => e.setAttribute("aria-label", t(e.dataset.i18nAria)));
+  $("#date").textContent = new Date().toLocaleDateString(LOC[LANG], { weekday: "long", day: "numeric", month: "long" });
+  const sel = $("#langSel");
+  sel.innerHTML = `<option value="auto">${esc(t("set.langAuto"))}</option>` + LANGS.map((l) => `<option value="${l}">${NATIVE[l]}</option>`).join("");
+  sel.value = state.lang;
+}
+
+/* ---------- theme ---------- */
 function applyTheme() {
-  const t = state.theme || "auto", r = document.documentElement;
-  if (t === "auto") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", t);
-  const dark = t === "dark" || (t === "auto" && !matchMedia("(prefers-color-scheme: light)").matches);
+  const th = state.theme || "auto", r = document.documentElement;
+  if (th === "auto") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", th);
+  const dark = th === "dark" || (th === "auto" && !matchMedia("(prefers-color-scheme: light)").matches);
   const m = document.getElementById("themeColor"); if (m) m.setAttribute("content", dark ? "#0d1017" : "#f4f5f9");
-  document.querySelectorAll("#themeSeg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeSet === t)));
+  document.querySelectorAll("#themeSeg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeSet === th)));
 }
 applyTheme();
 try { matchMedia("(prefers-color-scheme: light)").addEventListener("change", applyTheme); } catch (e) {}
-function save() { try { localStorage.setItem("balance-v1", JSON.stringify(state)); } catch (e) {} }
-const $ = (s) => document.querySelector(s);
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const areaName = (id) => (state.areas.find((a) => a.id === id) || {}).name || "";
-
-$("#date").textContent = new Date().toLocaleDateString("uk-UA", { weekday: "long", day: "numeric", month: "long" });
 
 /* ---------- radar ---------- */
 const CX = 200, CY = 175, R = 105, N = () => state.areas.length;
@@ -343,14 +515,9 @@ function pt(i, v, r = R) {
 function poly(key) { return state.areas.map((a, i) => pt(i, a[key]).map((n) => n.toFixed(1)).join(",")).join(" "); }
 function drawRadar() {
   let s = "";
-  [2, 4, 6, 8, 10].forEach((lv) => {
-    s += `<polygon class="ring" points="${state.areas.map((_, i) => pt(i, lv).map((n) => n.toFixed(1)).join(",")).join(" ")}"/>`;
-  });
-  state.areas.forEach((a, i) => {
-    const [x, y] = pt(i, 10);
-    s += `<line class="spoke" x1="${CX}" y1="${CY}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`;
-  });
-  [4, 8].forEach((lv) => { s += `<text class="ringlbl" x="${CX + 4}" y="${(CY - R * lv / 10 + 3).toFixed(1)}">${lv}</text>`; });
+  [2, 4, 6, 8, 10].forEach((lv) => { s += `<polygon class="ring" points="${state.areas.map((_, i) => pt(i, lv).map((n) => n.toFixed(1)).join(",")).join(" ")}"/>`; });
+  state.areas.forEach((a, i) => { const [x, y] = pt(i, 10); s += `<line class="spoke" x1="${CX}" y1="${CY}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`; });
+  [4, 8].forEach((lv) => { s += `<text class="ringlbl" x="${CX + 4}" y="${(CY - (R * lv) / 10 + 3).toFixed(1)}">${lv}</text>`; });
   s += `<polygon points="${poly("tgt")}" fill="none" stroke="var(--tgt)" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>`;
   s += `<polygon points="${poly("cur")}" fill="var(--cur)" fill-opacity=".22" stroke="var(--cur)" stroke-width="2.5" stroke-linejoin="round"/>`;
   state.areas.forEach((a, i) => {
@@ -358,44 +525,46 @@ function drawRadar() {
     s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="var(--cur)" stroke="var(--bg)" stroke-width="1.5"/>`;
     const [lx, ly] = pt(i, 10, R + 20);
     const anchor = lx < CX - 8 ? "end" : lx > CX + 8 ? "start" : "middle";
-    s += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anchor}">${esc(a.name)}</text>`;
+    s += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anchor}">${esc(areaName(a.id))}</text>`;
   });
   $("#radar").innerHTML = s;
 }
+
+/* ---------- money helpers ---------- */
+const eur = (n) => (Math.round(n * 100) / 100).toLocaleString(LOC[LANG], { maximumFractionDigits: 2 }) + " €";
+const rng = (a, b) => (a === b ? eur(a) : eur(a) + " – " + eur(b));
 
 /* ---------- summary + needs ---------- */
 function spendHint(id) {
   const o = (state.money ? state.money.items : []).filter((i) => !i.paid && i.area === id);
   if (!o.length) return "";
-  const lo = o.reduce((t, i) => t + i.min, 0), hi = o.reduce((t, i) => t + i.max, 0);
-  return `<span class="sub sp">Витрати на це: ${rng(lo, hi)}</span>`;
+  const lo = o.reduce((x, i) => x + i.min, 0), hi = o.reduce((x, i) => x + i.max, 0);
+  return `<span class="sub sp">${esc(t("needs.spend", { x: rng(lo, hi) }))}</span>`;
 }
 function drawSummary() {
-  const n = state.areas.length;
-  const sum = (k) => state.areas.reduce((t, a) => t + a[k], 0);
+  const n = state.areas.length, sum = (k) => state.areas.reduce((x, a) => x + a[k], 0);
   $("#avgCur").textContent = (sum("cur") / n).toFixed(1);
   $("#avgTgt").textContent = (sum("tgt") / n).toFixed(1);
-  const gaps = state.areas.map((a) => Math.max(0, a.tgt - a.cur));
-  $("#gapSum").textContent = gaps.reduce((t, g) => t + g, 0);
+  $("#gapSum").textContent = state.areas.reduce((x, a) => x + Math.max(0, a.tgt - a.cur), 0);
   const list = state.areas.map((a) => ({ a, g: a.tgt - a.cur })).filter((x) => x.g > 0).sort((x, y) => y.g - x.g).slice(0, 4);
   $("#needs").innerHTML = list.length
     ? list.map(({ a, g }) => `
       <div class="need">
-        <span class="nm">${esc(a.name)}</span><span class="gp">+${g}</span>
+        <span class="nm">${esc(areaName(a.id))}</span><span class="gp">+${g}</span>
         ${spendHint(a.id)}
         <div class="bar"><div class="c" style="width:${a.cur * 10}%"></div><div class="g" style="left:${a.cur * 10}%;width:${g * 10}%"></div></div>
-        <button class="btn ghost go" data-goal-for="${a.id}">Поставити ціль →</button>
+        <button class="btn ghost go" data-goal-for="${a.id}">${esc(t("needs.setGoal"))}</button>
       </div>`).join("")
-    : `<p class="ok">Усі цілі досягнуто. Підніми планку на вкладці «Оцінка».</p>`;
+    : `<p class="ok">${esc(t("needs.allDone"))}</p>`;
 }
 
 /* ---------- sliders ---------- */
 function buildSliders() {
   $("#sliders").innerHTML = state.areas.map((a) => `
     <div class="area">
-      <span class="nm">${esc(a.name)}</span>
-      <div class="row"><label for="c-${a.id}">Зараз</label><input type="range" id="c-${a.id}" min="0" max="10" step="1" value="${a.cur}" data-id="${a.id}" data-k="cur"><output id="o-c-${a.id}">${a.cur}</output></div>
-      <div class="row"><label for="t-${a.id}">Ціль</label><input class="t" type="range" id="t-${a.id}" min="0" max="10" step="1" value="${a.tgt}" data-id="${a.id}" data-k="tgt"><output id="o-t-${a.id}">${a.tgt}</output></div>
+      <span class="nm">${esc(areaName(a.id))}</span>
+      <div class="row"><label for="c-${a.id}">${esc(t("legend.now"))}</label><input type="range" id="c-${a.id}" min="0" max="10" step="1" value="${a.cur}" data-id="${a.id}" data-k="cur"><output id="o-c-${a.id}">${a.cur}</output></div>
+      <div class="row"><label for="t-${a.id}">${esc(t("legend.goal"))}</label><input class="t" type="range" id="t-${a.id}" min="0" max="10" step="1" value="${a.tgt}" data-id="${a.id}" data-k="tgt"><output id="o-t-${a.id}">${a.tgt}</output></div>
     </div>`).join("");
 }
 $("#sliders").addEventListener("input", (e) => {
@@ -405,30 +574,26 @@ $("#sliders").addEventListener("input", (e) => {
   $("#o-" + (el.dataset.k === "cur" ? "c" : "t") + "-" + a.id).textContent = el.value;
   save(); drawRadar(); drawSummary();
 });
-$("#reset").addEventListener("click", () => {
-  state.areas = JSON.parse(JSON.stringify(DEFAULT_AREAS));
-  state.goals = JSON.parse(JSON.stringify(DEFAULT_GOALS));
-  state.money = JSON.parse(JSON.stringify(DEFAULT_MONEY)); state.screen = { limit: 180, days: {} }; $("#budget").value = state.money.budget || "";
-  save(); buildSliders(); drawAll();
-});
 
 /* ---------- goals ---------- */
 function drawGoals() {
-  $("#goalArea").innerHTML = state.areas.map((a) => `<option value="${a.id}">${esc(a.name)}</option>`).join("");
+  const keep = $("#goalArea").value;
+  $("#goalArea").innerHTML = state.areas.map((a) => `<option value="${a.id}">${esc(areaName(a.id))}</option>`).join("");
+  if (keep) $("#goalArea").value = keep;
   const open = state.goals.filter((g) => !g.done).length;
-  $("#goalCount").textContent = state.goals.length ? `· ${open} активних` : "";
+  $("#goalCount").textContent = state.goals.length ? t("goals.active", { n: open }) : "";
   $("#goals").innerHTML = state.goals.length ? state.goals.map((g) => `
     <div class="goal ${g.done ? "done" : ""}">
-      <div class="top"><span class="ttl">${esc(g.title)}</span><span class="chip">${esc(areaName(g.area))}</span></div>
+      <div class="top"><span class="ttl">${esc(gtitle(g))}</span><span class="chip">${esc(areaName(g.area))}</span></div>
       <div class="bar"><div class="c" style="width:${g.progress}%;background:${g.done ? "var(--good)" : "var(--cur)"}"></div></div>
       <div class="acts">
-        <button class="btn sm line" data-act="dec" data-id="${g.id}" aria-label="Менше прогресу">−10%</button>
-        <button class="btn sm line" data-act="inc" data-id="${g.id}" aria-label="Більше прогресу">+10%</button>
-        <button class="btn sm line" data-act="done" data-id="${g.id}">${g.done ? "Відкрити" : "Готово"}</button>
-        <button class="btn sm ghost" data-act="del" data-id="${g.id}">Видалити</button>
+        <button class="btn sm line" data-act="dec" data-id="${g.id}" aria-label="${esc(t("goals.less"))}">−10%</button>
+        <button class="btn sm line" data-act="inc" data-id="${g.id}" aria-label="${esc(t("goals.more"))}">+10%</button>
+        <button class="btn sm line" data-act="done" data-id="${g.id}">${esc(g.done ? t("goals.reopen") : t("goals.done"))}</button>
+        <button class="btn sm ghost" data-act="del" data-id="${g.id}">${esc(t("common.delete"))}</button>
         <span class="pct">${g.progress}%</span>
       </div>
-    </div>`).join("") : `<p class="empty">Поки порожньо. Додай першу ціль вище або вибери зі списку потреб на вкладці «Баланс».</p>`;
+    </div>`).join("") : `<p class="empty">${esc(t("goals.empty"))}</p>`;
 }
 $("#goals").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-act]"); if (!b) return;
@@ -441,8 +606,8 @@ $("#goals").addEventListener("click", (e) => {
 });
 $("#goalForm").addEventListener("submit", (e) => {
   e.preventDefault();
-  const t = $("#goalTitle").value.trim(); if (!t) return;
-  state.goals.unshift({ id: Date.now(), title: t, area: $("#goalArea").value, progress: 0, done: false });
+  const v = $("#goalTitle").value.trim(); if (!v) return;
+  state.goals.unshift({ id: Date.now(), title: v, area: $("#goalArea").value, progress: 0, done: false });
   $("#goalTitle").value = ""; save(); drawGoals();
 });
 $("#needs").addEventListener("click", (e) => {
@@ -450,68 +615,39 @@ $("#needs").addEventListener("click", (e) => {
   showTab("goals"); $("#goalArea").value = b.dataset.goalFor; $("#goalTitle").focus();
 });
 
-/* ---------- backup ---------- */
-$("#export").addEventListener("click", () => {
-  const blob = new Blob([JSON.stringify({ app: "balance", v: 1, data: state }, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "balans-kopiya-" + new Date().toISOString().slice(0, 10) + ".json";
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  $("#dataMsg").textContent = "Копію збережено у «Завантаження».";
-});
-$("#importFile").addEventListener("change", (e) => {
-  const f = e.target.files[0]; if (!f) return;
-  const r = new FileReader();
-  r.onload = () => {
-    try {
-      const d = JSON.parse(r.result).data;
-      if (!d || !Array.isArray(d.areas) || !Array.isArray(d.goals)) throw new Error("bad");
-      if (!d.money || !Array.isArray(d.money.items)) d.money = JSON.parse(JSON.stringify(DEFAULT_MONEY));
-      if (!d.screen || typeof d.screen.days !== "object") d.screen = { limit: 180, days: {} };
-      if (!d.theme) d.theme = "auto";
-      state = d; applyTheme(); save(); buildSliders(); $("#budget").value = state.money.budget || ""; drawAll();
-      $("#dataMsg").textContent = "Копію завантажено.";
-    } catch (err) { $("#dataMsg").textContent = "Це не схоже на файл копії. Обери файл balans-kopiya-….json."; }
-    e.target.value = "";
-  };
-  r.readAsText(f);
-});
-
 /* ---------- money ---------- */
-const eur = (n) => (Math.round(n * 100) / 100).toLocaleString("uk-UA", { maximumFractionDigits: 2 }) + " €";
-const rng = (a, b) => (a === b ? eur(a) : eur(a) + " – " + eur(b));
 function splitHtml(open) {
   const by = {};
   open.forEach((i) => { const k = i.area || ""; (by[k] = by[k] || { lo: 0, hi: 0 }); by[k].lo += i.min; by[k].hi += i.max; });
   const keys = Object.keys(by).sort((x, y) => by[y].hi - by[x].hi);
   if (!keys.length) return "";
-  return `<div class="split"><h2>По сферах</h2>${keys.map((k) => `<div class="kv"><span>${esc(k ? areaName(k) || "Без сфери" : "Без сфери")}</span><b>${rng(by[k].lo, by[k].hi)}</b></div>`).join("")}</div>`;
+  return `<div class="split"><h2>${esc(t("money.bySphere"))}</h2>${keys.map((k) => `<div class="kv"><span>${esc(k ? areaName(k) || t("money.noSphere") : t("money.noSphere"))}</span><b>${rng(by[k].lo, by[k].hi)}</b></div>`).join("")}</div>`;
 }
 function drawMoney() {
   const m = state.money, open = m.items.filter((i) => !i.paid);
-  const nMin = open.reduce((t, i) => t + i.min, 0), nMax = open.reduce((t, i) => t + i.max, 0);
+  const nMin = open.reduce((x, i) => x + i.min, 0), nMax = open.reduce((x, i) => x + i.max, 0);
   const leftBest = m.budget - nMin, leftWorst = m.budget - nMax;
-  const pct = m.budget > 0 ? Math.min(100, (nMax / m.budget) * 100) : (nMax > 0 ? 100 : 0);
+  const pct = m.budget > 0 ? Math.min(100, (nMax / m.budget) * 100) : nMax > 0 ? 100 : 0;
   const cls = leftWorst >= 0 ? "ok" : "warn";
+  const bigText = leftWorst >= 0 ? rng(leftWorst, leftBest) : leftBest < 0 ? rng(-leftBest, -leftWorst) : t("money.upTo", { x: eur(-leftWorst) });
   $("#moneySum").innerHTML = `
-    <div class="kv"><span>Треба ще оплатити</span><b>${rng(nMin, nMax)}</b></div>
+    <div class="kv"><span>${esc(t("money.owe"))}</span><b>${rng(nMin, nMax)}</b></div>
     <div class="bar" style="margin:8px 0"><div class="c" style="width:${pct}%;background:${leftWorst >= 0 ? "var(--cur)" : "var(--bad)"}"></div></div>
-    <div class="kv"><span>${leftWorst >= 0 ? "Залишиться після всього" : "Не вистачає"}</span></div>
-    <div class="big ${cls}">${leftWorst >= 0 ? rng(leftWorst, leftBest) : (leftBest < 0 ? rng(-leftBest, -leftWorst) : "до " + eur(-leftWorst))}</div>
-    <p class="sub" style="margin:0">${nMin === nMax ? "Суми точні." : "Діапазон від найменших до найбільших сум."}</p>${splitHtml(open)}`;
+    <div class="kv"><span>${esc(leftWorst >= 0 ? t("money.left") : t("money.short"))}</span></div>
+    <div class="big ${cls}">${bigText}</div>
+    <p class="sub" style="margin:0">${esc(nMin === nMax ? t("money.exact") : t("money.range"))}</p>${splitHtml(open)}`;
   const sel = $("#itemArea"), keep = sel.value;
-  sel.innerHTML = `<option value="">Без сфери</option>` + state.areas.map((a) => `<option value="${a.id}">${esc(a.name)}</option>`).join("");
+  sel.innerHTML = `<option value="">${esc(t("money.noSphere"))}</option>` + state.areas.map((a) => `<option value="${a.id}">${esc(areaName(a.id))}</option>`).join("");
   sel.value = keep;
   drawSummary();
   $("#items").innerHTML = m.items.length ? m.items.map((i) => `
     <div class="mrow ${i.paid ? "paid" : ""}">
       <span class="nm">${esc(i.title)}${i.area && areaName(i.area) ? ` <span class="chip">${esc(areaName(i.area))}</span>` : ""}</span><span class="am">${rng(i.min, i.max)}</span>
       <div class="acts">
-        <button class="btn sm line" data-mact="paid" data-id="${i.id}">${i.paid ? "Повернути" : "Оплачено"}</button>
-        <button class="btn sm ghost" data-mact="del" data-id="${i.id}">Видалити</button>
+        <button class="btn sm line" data-mact="paid" data-id="${i.id}">${esc(i.paid ? t("money.undo") : t("money.paid"))}</button>
+        <button class="btn sm ghost" data-mact="del" data-id="${i.id}">${esc(t("common.delete"))}</button>
       </div>
-    </div>`).join("") : `<p class="empty">Список порожній. Додай першу витрату нижче.</p>`;
+    </div>`).join("") : `<p class="empty">${esc(t("money.empty"))}</p>`;
 }
 $("#budget").value = state.money.budget || "";
 $("#budget").addEventListener("input", (e) => { state.money.budget = Math.max(0, parseFloat(e.target.value) || 0); save(); drawMoney(); });
@@ -524,24 +660,17 @@ $("#items").addEventListener("click", (e) => {
 });
 $("#itemForm").addEventListener("submit", (e) => {
   e.preventDefault();
-  const t = $("#itemTitle").value.trim(), a = parseFloat($("#itemMin").value);
-  if (!t || isNaN(a)) return;
+  const v = $("#itemTitle").value.trim(), a = parseFloat($("#itemMin").value);
+  if (!v || isNaN(a)) return;
   let b = parseFloat($("#itemMax").value); if (isNaN(b) || b < a) b = a;
-  state.money.items.push({ id: Date.now(), title: t, min: a, max: b, paid: false, area: $("#itemArea").value });
+  state.money.items.push({ id: Date.now(), title: v, min: a, max: b, paid: false, area: $("#itemArea").value });
   $("#itemTitle").value = ""; $("#itemMin").value = ""; $("#itemMax").value = "";
   save(); drawMoney();
 });
 
-/* ---------- theme ---------- */
-$("#themeSeg").addEventListener("click", (e) => {
-  const b = e.target.closest("button[data-theme-set]"); if (!b) return;
-  state.theme = b.dataset.themeSet; save(); applyTheme();
-});
-
 /* ---------- screen time ---------- */
-const WD = ["нд", "пн", "вт", "ср", "чт", "пт", "сб"];
 const dkey = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-const fmtT = (m) => { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h ? (r ? h + " г " + r + " хв" : h + " г") : r + " хв"; };
+const fmtT = (m) => { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h ? (r ? h + " " + t("u.h") + " " + r + " " + t("u.m") : h + " " + t("u.h")) : r + " " + t("u.m"); };
 function fillTimeInputs() {
   const v = state.screen.days[$("#tDate").value];
   $("#tH").value = v == null ? "" : Math.floor(v / 60);
@@ -553,19 +682,19 @@ function drawTime() {
   const bar = $("#todayBar");
   bar.style.width = (tv == null ? 0 : Math.min(100, (tv / sc.limit) * 100)) + "%";
   bar.style.background = tv != null && tv > sc.limit ? "var(--bad)" : "var(--cur)";
-  $("#todayNote").textContent = tv == null ? "На сьогодні ще нічого не записано." : tv <= sc.limit ? "У межах ліміту, лишилось " + fmtT(sc.limit - tv) + "." : "Понад ліміт на " + fmtT(tv - sc.limit) + ".";
+  $("#todayNote").textContent = tv == null ? t("time.none") : tv <= sc.limit ? t("time.within", { x: fmtT(sc.limit - tv) }) : t("time.over", { x: fmtT(tv - sc.limit) });
   $("#limit").value = sc.limit; $("#limitOut").textContent = fmtT(sc.limit);
   const days = [];
   for (let i = 6; i >= 0; i--) {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
-    days.push({ l: WD[d.getDay()], v: sc.days[dkey(d)], t: i === 0 });
+    days.push({ l: d.toLocaleDateString(LOC[LANG], { weekday: "short" }), v: sc.days[dkey(d)], t: i === 0 });
   }
   const rec = days.filter((x) => x.v != null);
   const maxV = Math.max(sc.limit, 60, ...rec.map((x) => x.v));
   const stepH = maxV > 360 ? 2 : 1, topH = Math.ceil(maxV / 60 / stepH) * stepH, top = topH * 60;
-  const W = 340, H = 190, pl = 28, pr = 6, pt = 14, pb = 24, sw = (W - pl - pr) / 7, bw = 26, ph = H - pt - pb;
-  const Y = (v) => (pt + ph * (1 - v / top)).toFixed(1);
-  let g = `<text x="${pl - 5}" y="7" text-anchor="end">год</text>`;
+  const W = 340, H = 190, pl = 28, pr = 6, pt2 = 14, pb = 24, sw = (W - pl - pr) / 7, bw = 26, ph = H - pt2 - pb;
+  const Y = (v) => (pt2 + ph * (1 - v / top)).toFixed(1);
+  let g = `<text x="${pl - 5}" y="7" text-anchor="end">${esc(t("u.axis"))}</text>`;
   for (let h = 0; h <= topH; h += stepH) g += `<line x1="${pl}" x2="${W - pr}" y1="${Y(h * 60)}" y2="${Y(h * 60)}" stroke="var(--line)" stroke-width="1"/><text x="${pl - 5}" y="${(+Y(h * 60) + 3).toFixed(1)}" text-anchor="end">${h}</text>`;
   g += `<line x1="${pl}" x2="${W - pr}" y1="${Y(sc.limit)}" y2="${Y(sc.limit)}" stroke="var(--tgt)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
   days.forEach((d, i) => {
@@ -573,18 +702,18 @@ function drawTime() {
     if (d.v != null) {
       const y = +Y(d.v);
       g += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${y}" width="${bw}" height="${Math.max(2, +Y(0) - y).toFixed(1)}" rx="5" fill="${d.v > sc.limit ? "var(--bad)" : "var(--cur)"}"/>`;
-      g += `<text x="${cx.toFixed(1)}" y="${(y - 4).toFixed(1)}" text-anchor="middle" style="fill:var(--fg)">${(d.v / 60).toFixed(1).replace(".", ",")}</text>`;
+      g += `<text x="${cx.toFixed(1)}" y="${(y - 4).toFixed(1)}" text-anchor="middle" style="fill:var(--fg)">${(d.v / 60).toLocaleString(LOC[LANG], { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</text>`;
     } else g += `<circle cx="${cx.toFixed(1)}" cy="${(+Y(0) - 3).toFixed(1)}" r="2" fill="var(--muted)"/>`;
-    g += `<text x="${cx.toFixed(1)}" y="${H - 7}" text-anchor="middle"${d.t ? ' style="fill:var(--fg);font-weight:700"' : ""}>${d.l}</text>`;
+    g += `<text x="${cx.toFixed(1)}" y="${H - 7}" text-anchor="middle"${d.t ? ' style="fill:var(--fg);font-weight:700"' : ""}>${esc(d.l)}</text>`;
   });
   $("#weekChart").innerHTML = g;
-  const avg = rec.length ? rec.reduce((t, x) => t + x.v, 0) / rec.length : null;
+  const avg = rec.length ? rec.reduce((x, y) => x + y.v, 0) / rec.length : null;
   $("#tAvg").textContent = avg == null ? "—" : fmtT(avg);
   $("#tBest").textContent = rec.length ? fmtT(Math.min(...rec.map((x) => x.v))) : "—";
-  $("#tOk").textContent = rec.length ? rec.filter((x) => x.v <= sc.limit).length + " з " + rec.length : "—";
+  $("#tOk").textContent = rec.length ? t("time.of", { a: rec.filter((x) => x.v <= sc.limit).length, b: rec.length }) : "—";
   $("#timeHint").innerHTML = rec.length >= 3 && avg > sc.limit
-    ? `Середнє на ${fmtT(avg - sc.limit)} більше за ліміт. <button class="btn ghost" type="button" id="timeGoal">Поставити ціль →</button>`
-    : rec.length < 3 ? "Запиши хоча б 3 дні, і тут з'являться підказки." : "Ти в межах ліміту.";
+    ? `${esc(t("time.hintOver", { x: fmtT(avg - sc.limit) }))} <button class="btn ghost" type="button" id="timeGoal">${esc(t("needs.setGoal"))}</button>`
+    : esc(rec.length < 3 ? t("time.hintFew") : t("time.hintOk"));
 }
 $("#tDate").value = dkey(new Date()); $("#tDate").max = dkey(new Date());
 $("#tDate").addEventListener("change", fillTimeInputs);
@@ -599,21 +728,63 @@ $("#clearTime").addEventListener("click", () => { delete state.screen.days[$("#t
 $("#limit").addEventListener("input", (e) => { state.screen.limit = +e.target.value; save(); drawTime(); });
 $("#timeHint").addEventListener("click", (e) => {
   if (!e.target.closest("#timeGoal")) return;
-  showTab("goals"); $("#goalArea").value = "rest"; $("#goalTitle").value = "Екранний час до " + fmtT(state.screen.limit) + " на день"; $("#goalTitle").focus();
+  showTab("goals"); $("#goalArea").value = "rest"; $("#goalTitle").value = t("time.goalTitle", { x: fmtT(state.screen.limit) }); $("#goalTitle").focus();
 });
 
-/* ---------- tabs ---------- */
+/* ---------- settings ---------- */
+$("#gear").addEventListener("click", () => showTab($("#tab-settings").hidden ? "settings" : "balance"));
+$("#langSel").addEventListener("change", (e) => { state.lang = e.target.value; save(); LANG = resolveLang(); refreshAll(); });
+$("#themeSeg").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-theme-set]"); if (!b) return;
+  state.theme = b.dataset.themeSet; save(); applyTheme();
+});
+$("#export").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify({ app: "balance", v: 1, data: state }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "balans-kopiya-" + new Date().toISOString().slice(0, 10) + ".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  $("#dataMsg").textContent = t("set.exported");
+});
+$("#importFile").addEventListener("change", (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result).data;
+      if (!d || !Array.isArray(d.areas) || !Array.isArray(d.goals)) throw new Error("bad");
+      if (!d.money || !Array.isArray(d.money.items)) d.money = clone(DEFAULT_MONEY);
+      if (!d.screen || typeof d.screen.days !== "object") d.screen = { limit: 180, days: {} };
+      if (!d.theme) d.theme = "auto";
+      if (!d.lang) d.lang = "auto";
+      state = d; save(); LANG = resolveLang(); applyTheme(); refreshAll();
+      $("#budget").value = state.money.budget || "";
+      $("#dataMsg").textContent = t("set.imported");
+    } catch (err) { $("#dataMsg").textContent = t("set.badFile"); }
+    e.target.value = "";
+  };
+  r.readAsText(f);
+});
+$("#reset").addEventListener("click", () => {
+  state.areas = clone(DEFAULT_AREAS); state.goals = clone(DEFAULT_GOALS);
+  state.money = clone(DEFAULT_MONEY); state.screen = { limit: 180, days: {} };
+  $("#budget").value = ""; save(); refreshAll();
+});
+
+/* ---------- tabs + boot ---------- */
 function showTab(name) {
-  document.querySelectorAll(".tab").forEach((t) => (t.hidden = t.id !== "tab-" + name));
+  document.querySelectorAll(".tab").forEach((x) => (x.hidden = x.id !== "tab-" + name));
   document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
+  $("#gear").setAttribute("aria-pressed", String(name === "settings"));
   window.scrollTo(0, 0);
 }
 document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
 
 function drawAll() { drawRadar(); drawSummary(); drawGoals(); drawMoney(); drawTime(); }
-buildSliders(); drawAll(); fillTimeInputs();
+function refreshAll() { applyI18n(); buildSliders(); drawAll(); fillTimeInputs(); }
+refreshAll();
 </script>
-
 <script>
 if ("serviceWorker" in navigator) {
   var hadController = !!navigator.serviceWorker.controller, reloaded = false;
