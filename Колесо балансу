@@ -1,0 +1,356 @@
+From: <Saved by Blink>
+Snapshot-Content-Location: https://loquacious-dodol-29c767.netlify.app/
+Subject: =?utf-8?Q?=D0=9A=D0=BE=D0=BB=D0=B5=D1=81=D0=BE=20=D0=B1=D0=B0=D0=BB=D0=B0?=
+ =?utf-8?Q?=D0=BD=D1=81=D1=83?=
+Date: Sun, 29 Nov 2026 18:37:18 GMT
+MIME-Version: 1.0
+Content-Type: multipart/related;
+	type="text/html";
+	boundary="----MultipartBoundary--ev7G4HM01bwf26QlUD0lb8rgowrMnJT9qgG3t4xsGQ----"
+
+
+------MultipartBoundary--ev7G4HM01bwf26QlUD0lb8rgowrMnJT9qgG3t4xsGQ----
+Content-Type: text/html
+Content-ID: <frame-805FD40DA22D568E62FD303A0EC3A6C3@mhtml.blink>
+Content-Transfer-Encoding: binary
+Content-Location: https://loquacious-dodol-29c767.netlify.app/
+
+<!DOCTYPE html><html lang="uk"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><link rel="stylesheet" type="text/css" href="cid:css-ebc4e6ac-9b29-490d-bbec-39b0a47bacc1@mhtml.blink" /><link rel="stylesheet" type="text/css" href="cid:css-c4001260-d928-4f94-95b4-ed9042455b8b@mhtml.blink" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Колесо балансу</title>
+<meta name="theme-color" content="#0d1017">
+<meta name="color-scheme" content="dark light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Баланс">
+<link rel="manifest" href="https://loquacious-dodol-29c767.netlify.app/manifest.webmanifest">
+<link rel="icon" href="https://loquacious-dodol-29c767.netlify.app/icon-192.png">
+<link rel="apple-touch-icon" href="https://loquacious-dodol-29c767.netlify.app/apple-touch-icon.png">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;600&amp;display=swap">
+
+
+</head>
+<body>
+<main>
+  <header>
+    <h1>Колесо балансу</h1>
+    <p class="sub" id="date">неділя, 29 листопада</p>
+  </header>
+
+  <section class="tab" id="tab-balance">
+    <div class="card">
+      <div class="legend"><span><i></i>Зараз</span><span><i class="t"></i>Ціль</span></div>
+      <svg class="radar" id="radar" viewBox="0 0 400 350" role="img" aria-label="Радарна діаграма: поточний рівень і ціль по сферах життя"><polygon class="ring" points="200.0,154.0 214.8,160.2 221.0,175.0 214.8,189.8 200.0,196.0 185.2,189.8 179.0,175.0 185.2,160.2"></polygon><polygon class="ring" points="200.0,133.0 229.7,145.3 242.0,175.0 229.7,204.7 200.0,217.0 170.3,204.7 158.0,175.0 170.3,145.3"></polygon><polygon class="ring" points="200.0,112.0 244.5,130.5 263.0,175.0 244.5,219.5 200.0,238.0 155.5,219.5 137.0,175.0 155.5,130.5"></polygon><polygon class="ring" points="200.0,91.0 259.4,115.6 284.0,175.0 259.4,234.4 200.0,259.0 140.6,234.4 116.0,175.0 140.6,115.6"></polygon><polygon class="ring" points="200.0,70.0 274.2,100.8 305.0,175.0 274.2,249.2 200.0,280.0 125.8,249.2 95.0,175.0 125.8,100.8"></polygon><line class="spoke" x1="200" y1="175" x2="200.0" y2="70.0"></line><line class="spoke" x1="200" y1="175" x2="274.2" y2="100.8"></line><line class="spoke" x1="200" y1="175" x2="305.0" y2="175.0"></line><line class="spoke" x1="200" y1="175" x2="274.2" y2="249.2"></line><line class="spoke" x1="200" y1="175" x2="200.0" y2="280.0"></line><line class="spoke" x1="200" y1="175" x2="125.8" y2="249.2"></line><line class="spoke" x1="200" y1="175" x2="95.0" y2="175.0"></line><line class="spoke" x1="200" y1="175" x2="125.8" y2="100.8"></line><text class="ringlbl" x="204" y="136.0">4</text><text class="ringlbl" x="204" y="94.0">8</text><polygon points="200.0,80.5 259.4,115.6 284.0,175.0 266.8,241.8 200.0,259.0 133.2,241.8 116.0,175.0 148.0,123.0" fill="none" stroke="var(--tgt)" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"></polygon><polygon points="200.0,112.0 229.7,145.3 252.5,175.0 252.0,227.0 200.0,238.0 162.9,212.1 168.5,175.0 155.5,130.5" fill="var(--cur)" fill-opacity=".22" stroke="var(--cur)" stroke-width="2.5" stroke-linejoin="round"></polygon><circle cx="200.0" cy="112.0" r="4" fill="var(--cur)" stroke="var(--bg)" stroke-width="1.5"></circle><text x="200.0" y="54.0" text-anchor="middle">Здоров'я</text><circle cx="229.7" cy="145.3" r="4" fill="var(--cur)" stroke="var(--bg)" stroke-width="1.5"></circle><text x="288.4" y="90.6" text-anchor="start">Спорт</text><circle cx="252.5" cy="175.0" r="4" fill="var(--cur)" stroke="var(--bg)" stroke-width="1.5"></circle><text x="325.0" y="179.0" text-anchor="start">Гроші</text><circle cx="252.0" cy="227.0" r="4" fill="var(--cur)" stroke="var(--bg)" stroke-width="1.5"></circle><text x="288.4" y="267.4" text-anchor="start">Кар'єра</text><circle cx="200.0" cy="238.0" r="4" fill="var(--cur)" stroke="var(--bg)" stroke-width="1.5"></circle><text x="200.0" y="304.0" text-anchor="middle">Стосунки</text><circle cx="162.9" cy="212.1" r="4" fill="var(--cur)" stroke="var(--bg)" stroke-width="1.5"></circle><text x="111.6" y="267.4" text-anchor="end">Розвиток</text><circle cx="168.5" cy="175.0" r="4" fill="var(--cur)" stroke="var(--bg)" stroke-width="1.5"></circle><text x="75.0" y="179.0" text-anchor="end">Відпочинок</text><circle cx="155.5" cy="130.5" r="4" fill="var(--cur)" stroke="var(--bg)" stroke-width="1.5"></circle><text x="111.6" y="90.6" text-anchor="end">Побут</text></svg>
+    </div>
+    <div class="tiles">
+      <div class="tile cur"><b id="avgCur">5.3</b><span>зараз, середнє</span></div>
+      <div class="tile tgt"><b id="avgTgt">8.3</b><span>ціль, середнє</span></div>
+      <div class="tile"><b id="gapSum">24</b><span>загальний розрив</span></div>
+    </div>
+    <div class="card">
+      <h2>Що підтягнути в першу чергу</h2>
+      <div id="needs">
+      <div class="need">
+        <span class="nm">Відпочинок</span><span class="gp">+5</span>
+        <div class="bar"><div class="c" style="width:30%"></div><div class="g" style="left:30%;width:50%"></div></div>
+        <button class="btn ghost go" data-goal-for="rest">Поставити ціль →</button>
+      </div>
+      <div class="need">
+        <span class="nm">Спорт</span><span class="gp">+4</span>
+        <div class="bar"><div class="c" style="width:40%"></div><div class="g" style="left:40%;width:40%"></div></div>
+        <button class="btn ghost go" data-goal-for="sport">Поставити ціль →</button>
+      </div>
+      <div class="need">
+        <span class="nm">Розвиток</span><span class="gp">+4</span>
+        <div class="bar"><div class="c" style="width:50%"></div><div class="g" style="left:50%;width:40%"></div></div>
+        <button class="btn ghost go" data-goal-for="growth">Поставити ціль →</button>
+      </div>
+      <div class="need">
+        <span class="nm">Здоров'я</span><span class="gp">+3</span>
+        <div class="bar"><div class="c" style="width:60%"></div><div class="g" style="left:60%;width:30%"></div></div>
+        <button class="btn ghost go" data-goal-for="health">Поставити ціль →</button>
+      </div></div>
+    </div>
+  </section>
+
+  
+
+  
+
+  
+</main>
+
+<nav><div role="tablist">
+  <button role="tab" data-tab="balance" aria-selected="true"><svg viewBox="0 0 24 24"><polygon points="12,3 20,9 17,19 7,19 4,9"></polygon><polyline points="12,3 12,12 20,9 12,12 17,19 12,12 7,19 12,12 4,9"></polyline></svg>Баланс</button>
+  <button role="tab" data-tab="rate" aria-selected="false"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="17" x2="20" y2="17"></line><circle cx="9" cy="7" r="2.4"></circle><circle cx="15" cy="17" r="2.4"></circle></svg>Оцінка</button>
+  <button role="tab" data-tab="money" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"></rect><circle cx="12" cy="12" r="2.6"></circle><line x1="6.5" y1="12" x2="6.6" y2="12"></line><line x1="17.4" y1="12" x2="17.5" y2="12"></line></svg>Гроші</button>
+  <button role="tab" data-tab="goals" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="12" r=".8"></circle></svg>Цілі</button>
+</div></nav>
+
+
+
+
+
+
+</body></html>
+------MultipartBoundary--ev7G4HM01bwf26QlUD0lb8rgowrMnJT9qgG3t4xsGQ----
+Content-Type: text/css
+Content-Transfer-Encoding: binary
+Content-Location: https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap
+
+@charset "utf-8";
+
+@font-face { font-family: Manrope; font-style: normal; font-weight: 400; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggqxSvfedN62Zw.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+
+@font-face { font-family: Manrope; font-style: normal; font-weight: 400; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggOxSvfedN62Zw.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+
+@font-face { font-family: Manrope; font-style: normal; font-weight: 400; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggSxSvfedN62Zw.woff2") format("woff2"); unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF; }
+
+@font-face { font-family: Manrope; font-style: normal; font-weight: 400; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggixSvfedN62Zw.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+
+@font-face { font-family: Manrope; font-style: normal; font-weight: 400; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggmxSvfedN62Zw.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Manrope; font-style: normal; font-weight: 400; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSvfedN4.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: Manrope; font-style: normal; font-weight: 500; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggqxSvfedN62Zw.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+
+@font-face { font-family: Manrope; font-style: normal; font-weight: 500; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggOxSvfedN62Zw.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+
+@font-face { font-family: Manrope; font-style: normal; font-weight: 500; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggSxSvfedN62Zw.woff2") format("woff2"); unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF; }
+
+@font-face { font-family: Manrope; font-style: normal; font-weight: 500; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggixSvfedN62Zw.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+
+@font-face { font-family: Manrope; font-style: normal; font-weight: 500; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggmxSvfedN62Zw.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Manrope; font-style: normal; font-weight: 500; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSvfedN4.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: Manrope; font-style: normal; font-weight: 600; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggqxSvfedN62Zw.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+
+@font-face { font-family: Manrope; font-style: normal; font-weight: 600; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggOxSvfedN62Zw.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+
+@font-face { font-family: Manrope; font-style: normal; font-weight: 600; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggSxSvfedN62Zw.woff2") format("woff2"); unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF; }
+
+@font-face { font-family: Manrope; font-style: normal; font-weight: 600; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggixSvfedN62Zw.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+
+@font-face { font-family: Manrope; font-style: normal; font-weight: 600; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggmxSvfedN62Zw.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Manrope; font-style: normal; font-weight: 600; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSvfedN4.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: Manrope; font-style: normal; font-weight: 700; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggqxSvfedN62Zw.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+
+@font-face { font-family: Manrope; font-style: normal; font-weight: 700; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggOxSvfedN62Zw.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+
+@font-face { font-family: Manrope; font-style: normal; font-weight: 700; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggSxSvfedN62Zw.woff2") format("woff2"); unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF; }
+
+@font-face { font-family: Manrope; font-style: normal; font-weight: 700; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggixSvfedN62Zw.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+
+@font-face { font-family: Manrope; font-style: normal; font-weight: 700; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggmxSvfedN62Zw.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Manrope; font-style: normal; font-weight: 700; font-display: swap; src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSvfedN4.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: Unbounded; font-style: normal; font-weight: 500; font-display: swap; src: url("https://fonts.gstatic.com/s/unbounded/v12/Yq6W-LOTXCb04q32xlpwtsZfvRIkSYZH.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+
+@font-face { font-family: Unbounded; font-style: normal; font-weight: 500; font-display: swap; src: url("https://fonts.gstatic.com/s/unbounded/v12/Yq6W-LOTXCb04q32xlpwv8ZfvRIkSYZH.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+
+@font-face { font-family: Unbounded; font-style: normal; font-weight: 500; font-display: swap; src: url("https://fonts.gstatic.com/s/unbounded/v12/Yq6W-LOTXCb04q32xlpwtMZfvRIkSYZH.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+
+@font-face { font-family: Unbounded; font-style: normal; font-weight: 500; font-display: swap; src: url("https://fonts.gstatic.com/s/unbounded/v12/Yq6W-LOTXCb04q32xlpwtcZfvRIkSYZH.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Unbounded; font-style: normal; font-weight: 500; font-display: swap; src: url("https://fonts.gstatic.com/s/unbounded/v12/Yq6W-LOTXCb04q32xlpwu8ZfvRIkSQ.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: Unbounded; font-style: normal; font-weight: 600; font-display: swap; src: url("https://fonts.gstatic.com/s/unbounded/v12/Yq6W-LOTXCb04q32xlpwtsZfvRIkSYZH.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+
+@font-face { font-family: Unbounded; font-style: normal; font-weight: 600; font-display: swap; src: url("https://fonts.gstatic.com/s/unbounded/v12/Yq6W-LOTXCb04q32xlpwv8ZfvRIkSYZH.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+
+@font-face { font-family: Unbounded; font-style: normal; font-weight: 600; font-display: swap; src: url("https://fonts.gstatic.com/s/unbounded/v12/Yq6W-LOTXCb04q32xlpwtMZfvRIkSYZH.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+
+@font-face { font-family: Unbounded; font-style: normal; font-weight: 600; font-display: swap; src: url("https://fonts.gstatic.com/s/unbounded/v12/Yq6W-LOTXCb04q32xlpwtcZfvRIkSYZH.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Unbounded; font-style: normal; font-weight: 600; font-display: swap; src: url("https://fonts.gstatic.com/s/unbounded/v12/Yq6W-LOTXCb04q32xlpwu8ZfvRIkSQ.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+------MultipartBoundary--ev7G4HM01bwf26QlUD0lb8rgowrMnJT9qgG3t4xsGQ----
+Content-Type: text/css
+Content-Transfer-Encoding: binary
+Content-Location: cid:css-c4001260-d928-4f94-95b4-ed9042455b8b@mhtml.blink
+
+@charset "utf-8";
+
+:root { --bg: #0d1017; --surface: #161a23; --surface-2: #1e232e; --line: #2a303d; --fg: #e8ebf2; --muted: #8b93a5; --cur: #8b9bff; --tgt: #f0b45b; --good: #5fd3a0; --bad: #ff7d7d; --font-body: "Manrope", system-ui, sans-serif; --font-display: "Unbounded", "Manrope", system-ui, sans-serif; color-scheme: dark; }
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) { --bg: #f4f5f9; --surface: #ffffff; --surface-2: #eceef5; --line: #d9dde8; --fg: #1a1e2b; --muted: #636b7e; --cur: #4a5bd8; --tgt: #b8741a; --good: #1f8f62; --bad: #c9453f; color-scheme: light; }
+}
+
+:root[data-theme="light"] { --bg: #f4f5f9; --surface: #ffffff; --surface-2: #eceef5; --line: #d9dde8; --fg: #1a1e2b; --muted: #636b7e; --cur: #4a5bd8; --tgt: #b8741a; --good: #1f8f62; --bad: #c9453f; color-scheme: light; }
+
+* { box-sizing: border-box; }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.45; padding-block: 8px 96px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+main { max-width: 480px; margin: 0px auto; display: flex; flex-direction: column; gap: 16px; }
+
+h1 { font-family: var(--font-display); font-weight: 600; font-size: 20px; margin: 12px 0px 0px; letter-spacing: -0.01em; text-wrap: balance; }
+
+.sub { color: var(--muted); font-size: 13px; margin: 2px 0px 0px; }
+
+h2 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0px 0px 10px; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; min-width: 0px; }
+
+.tab[hidden] { display: none !important; }
+
+.tab { display: flex; flex-direction: column; gap: 16px; }
+
+.legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+
+.legend i { display: inline-block; width: 18px; height: 0px; border-top: 3px solid var(--cur); vertical-align: middle; margin-right: 6px; border-radius: 2px; }
+
+.legend i.t { border-top: 2px dashed var(--tgt); }
+
+svg.radar { width: 100%; height: auto; display: block; overflow: visible; }
+
+.radar text { fill: var(--muted); font-family: var(--font-body); font-size: 11.5px; font-weight: 600; }
+
+.radar .ring { fill: none; stroke: var(--line); stroke-width: 1; }
+
+.radar .spoke { stroke: var(--line); stroke-width: 1; }
+
+.radar .ringlbl { font-size: 9px; font-weight: 500; opacity: 0.8; }
+
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+.tile { background: var(--surface-2); border-radius: 14px; padding: 12px 10px; min-width: 0px; }
+
+.tile b { display: block; font-family: var(--font-display); font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+.tile span { font-size: 11px; color: var(--muted); }
+
+.tile.cur b { color: var(--cur); }
+
+.tile.tgt b { color: var(--tgt); }
+
+.need { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding: 12px 0px; border-top: 1px solid var(--line); }
+
+.need:first-of-type { border-top: 0px; padding-top: 0px; }
+
+.need .nm { font-weight: 600; }
+
+.need .gp { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--tgt); }
+
+.bar { grid-column: 1 / -1; height: 8px; background: var(--surface-2); border-radius: 99px; position: relative; overflow: hidden; }
+
+.bar .c { position: absolute; inset: 0px auto 0px 0px; background: var(--cur); border-radius: 99px; }
+
+.bar .g { position: absolute; top: 0px; bottom: 0px; background: repeating-linear-gradient(45deg, var(--tgt) 0 4px, transparent 4px 8px); opacity: 0.85; }
+
+.need .go { grid-column: 1 / -1; justify-self: start; font-size: 12px; }
+
+.ok { color: var(--good); font-size: 13px; }
+
+.area { padding: 14px 0px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+
+.area:first-of-type { border-top: 0px; padding-top: 0px; }
+
+.area .nm { font-weight: 700; }
+
+.row { display: grid; grid-template-columns: 52px 1fr 26px; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+
+.row output { text-align: right; color: var(--fg); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+input[type="range"] { width: 100%; height: 28px; background: transparent; accent-color: var(--cur); margin: 0px; }
+
+input[type="range"].t { accent-color: var(--tgt); }
+
+.form { display: flex; flex-direction: column; gap: 10px; }
+
+input[type="text"], select { width: 100%; background: var(--surface-2); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font: inherit; min-height: 46px; }
+
+.btn { background: var(--cur); color: var(--bg); border: 0px; border-radius: 12px; padding: 12px 16px; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; min-height: 46px; cursor: pointer; }
+
+.btn.ghost { background: transparent; color: var(--cur); padding: 6px 0px; min-height: 32px; }
+
+.btn.sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+
+.btn.line { background: var(--surface-2); color: var(--fg); }
+
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--cur); outline-offset: 2px; }
+
+.goal { display: flex; flex-direction: column; gap: 8px; padding: 14px 0px; border-top: 1px solid var(--line); }
+
+.goal:first-of-type { border-top: 0px; padding-top: 0px; }
+
+.goal .top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+
+.goal .ttl { font-weight: 600; min-width: 0px; overflow-wrap: anywhere; }
+
+.goal.done .ttl { text-decoration: line-through; color: var(--muted); }
+
+.chip { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+
+.goal .acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+.pct { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.empty { color: var(--muted); font-size: 14px; }
+
+.budget { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
+
+.budget label { font-weight: 600; }
+
+.budget input { width: 120px; text-align: right; }
+
+input[type="number"] { background: var(--surface-2); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-style: inherit; font-variant-ligatures: inherit; font-variant-caps: inherit; font-variant-east-asian: inherit; font-variant-alternates: inherit; font-variant-position: inherit; font-variant-emoji: inherit; font-weight: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; min-height: 46px; width: 100%; font-variant-numeric: tabular-nums; }
+
+.big { font-family: var(--font-display); font-weight: 500; font-size: 28px; font-variant-numeric: tabular-nums; margin: 6px 0px 2px; }
+
+.big.ok { color: var(--good); }
+
+.big.warn { color: var(--bad); }
+
+.mrow { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 0px; border-top: 1px solid var(--line); align-items: center; }
+
+.mrow:first-of-type { border-top: 0px; padding-top: 0px; }
+
+.mrow .nm { font-weight: 600; min-width: 0px; overflow-wrap: anywhere; }
+
+.mrow .am { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.mrow.paid .nm, .mrow.paid .am { color: var(--muted); text-decoration: line-through; }
+
+.mrow .acts { grid-column: 1 / -1; display: flex; gap: 8px; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.two span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+
+.kv { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 4px 0px; }
+
+.kv b { font-variant-numeric: tabular-nums; }
+
+nav { position: fixed; left: 0px; right: 0px; bottom: 0px; z-index: 20; background: color-mix(in srgb, var(--surface) 94%, transparent); border-top: 1px solid var(--line); padding: 8px max(12px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); backdrop-filter: blur(12px); }
+
+nav div { max-width: 480px; margin: 0px auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+
+nav button { background: transparent; border: 0px; border-radius: 12px; color: var(--muted); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 12px; font-weight: 700; padding: 8px 4px; min-height: 50px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+
+nav button svg { width: 22px; height: 22px; stroke: currentcolor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+nav button[aria-selected="true"] { color: var(--cur); background: var(--surface-2); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .radar polygon { transition: 0.25s; }
+  .bar .c, .bar .g { transition: 0.25s; }
+}
+------MultipartBoundary--ev7G4HM01bwf26QlUD0lb8rgowrMnJT9qgG3t4xsGQ----
+Content-Type: text/css
+Content-Transfer-Encoding: binary
+Content-Location: cid:css-ebc4e6ac-9b29-490d-bbec-39b0a47bacc1@mhtml.blink
+
+@charset "utf-8";
+
+html { padding-top: env(safe-area-inset-top,0px); text-size-adjust: 100%; }
+
+body { margin: 0px; }
+------MultipartBoundary--ev7G4HM01bwf26QlUD0lb8rgowrMnJT9qgG3t4xsGQ------
