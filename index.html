@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Колесо балансу</title>
-<meta name="theme-color" content="#0d1017">
+<meta name="theme-color" id="themeColor" content="#0d1017">
 <meta name="color-scheme" content="dark light">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -143,6 +143,15 @@ input[type=number] { background: var(--surface-2); color: var(--fg); border: 1px
 .sub.sp { grid-column: 1 / -1; margin: 0; color: var(--tgt); }
 .split { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
 
+/* theme + time */
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.seg button { background: var(--surface-2); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; font: inherit; font-weight: 600; font-size: 13px; min-height: 44px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--cur); color: var(--bg); border-color: var(--cur); }
+svg.chart { width: 100%; height: auto; display: block; }
+.chart text { fill: var(--muted); font-family: var(--font-body); font-size: 10.5px; font-weight: 600; }
+.timehint { margin: 12px 0 0; }
+.tiles.small b { font-size: 15px; white-space: nowrap; }
+
 /* nav */
 nav {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
@@ -150,7 +159,7 @@ nav {
   padding: 8px max(12px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
   backdrop-filter: blur(12px);
 }
-nav div { max-width: 480px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+nav div { max-width: 480px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
 nav button { background: transparent; border: 0; border-radius: 12px; color: var(--muted); font: inherit; font-size: 12px; font-weight: 700; padding: 8px 4px; min-height: 50px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
 nav button svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 nav button[aria-selected="true"] { color: var(--cur); background: var(--surface-2); }
@@ -186,6 +195,12 @@ nav button[aria-selected="true"] { color: var(--cur); background: var(--surface-
       <h2>Оціни від 0 до 10</h2>
       <p class="sub" style="margin:-4px 0 14px">«Зараз» — де ти є. «Ціль» — де хочеш бути.</p>
       <div id="sliders"></div>
+      <h2 style="margin-top:24px">Тема</h2>
+      <div class="seg" id="themeSeg">
+        <button type="button" data-theme-set="auto" aria-pressed="true">Авто</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Темна</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Світла</button>
+      </div>
       <h2 style="margin-top:24px">Мої дані</h2>
       <p class="sub" style="margin:-4px 0 12px">Збережи копію, щоб не втратити оцінки, цілі й витрати, або перенести їх на інший телефон.</p>
       <div class="two">
@@ -220,6 +235,42 @@ nav button[aria-selected="true"] { color: var(--cur); background: var(--surface-
     </form>
   </section>
 
+  <section class="tab" id="tab-time" hidden>
+    <div class="card">
+      <h2>Екранний час сьогодні</h2>
+      <div class="big" id="todayBig">—</div>
+      <div class="bar" style="margin:8px 0"><div class="c" id="todayBar" style="width:0"></div></div>
+      <p class="sub" id="todayNote" style="margin:0"></p>
+    </div>
+    <div class="card">
+      <h2>Записати час</h2>
+      <p class="sub" style="margin:-4px 0 12px">Відкрий Налаштування → Цифрове благополуччя, подивись загальний час і впиши сюди. Додаток не бачить, скільки ти сидиш в інших програмах, тому число вводиш сам.</p>
+      <label><span class="sub" style="display:block;margin-bottom:4px">День</span><input type="date" id="tDate" style="background:var(--surface-2);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;min-height:46px;width:100%"></label>
+      <div class="two" style="margin-top:10px">
+        <label><span>Годин</span><input type="number" id="tH" inputmode="numeric" min="0" max="24" step="1"></label>
+        <label><span>Хвилин</span><input type="number" id="tM" inputmode="numeric" min="0" max="59" step="1"></label>
+      </div>
+      <div class="two" style="margin-top:10px">
+        <button class="btn" type="button" id="saveTime">Зберегти</button>
+        <button class="btn line" type="button" id="clearTime">Стерти запис</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Останні 7 днів</h2>
+      <svg class="chart" id="weekChart" viewBox="0 0 340 190" role="img" aria-label="Екранний час за останні 7 днів"></svg>
+      <div class="tiles small" style="margin-top:12px">
+        <div class="tile"><b id="tAvg">—</b><span>у середньому</span></div>
+        <div class="tile"><b id="tBest">—</b><span>найменше</span></div>
+        <div class="tile"><b id="tOk">—</b><span>днів у ліміті</span></div>
+      </div>
+      <p class="timehint sub" id="timeHint"></p>
+    </div>
+    <div class="card">
+      <h2>Ліміт на день</h2>
+      <div class="row" style="grid-template-columns:1fr 70px"><input type="range" id="limit" min="30" max="480" step="15" value="180" aria-label="Ліміт екранного часу на день"><output id="limitOut">3 г</output></div>
+    </div>
+  </section>
+
   <section class="tab" id="tab-goals" hidden>
     <form class="card form" id="goalForm">
       <h2>Нова ціль</h2>
@@ -238,6 +289,7 @@ nav button[aria-selected="true"] { color: var(--cur); background: var(--surface-
   <button role="tab" data-tab="balance" aria-selected="true"><svg viewBox="0 0 24 24"><polygon points="12,3 20,9 17,19 7,19 4,9"/><polyline points="12,3 12,12 20,9 12,12 17,19 12,12 7,19 12,12 4,9"/></svg>Баланс</button>
   <button role="tab" data-tab="rate" aria-selected="false"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/></svg>Оцінка</button>
   <button role="tab" data-tab="money" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><line x1="6.5" y1="12" x2="6.6" y2="12"/><line x1="17.4" y1="12" x2="17.5" y2="12"/></svg>Гроші</button>
+  <button role="tab" data-tab="time" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><polyline points="12,7 12,12 15.5,14"/></svg>Час</button>
   <button role="tab" data-tab="goals" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg>Цілі</button>
 </div></nav>
 
@@ -264,6 +316,17 @@ if (!state || !Array.isArray(state.areas) || !Array.isArray(state.goals)) {
 }
 const DEFAULT_MONEY = { budget: 0, items: [] };
 if (!state.money) state.money = JSON.parse(JSON.stringify(DEFAULT_MONEY));
+if (!state.screen) state.screen = { limit: 180, days: {} };
+if (!state.theme) state.theme = "auto";
+function applyTheme() {
+  const t = state.theme || "auto", r = document.documentElement;
+  if (t === "auto") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", t);
+  const dark = t === "dark" || (t === "auto" && !matchMedia("(prefers-color-scheme: light)").matches);
+  const m = document.getElementById("themeColor"); if (m) m.setAttribute("content", dark ? "#0d1017" : "#f4f5f9");
+  document.querySelectorAll("#themeSeg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeSet === t)));
+}
+applyTheme();
+try { matchMedia("(prefers-color-scheme: light)").addEventListener("change", applyTheme); } catch (e) {}
 function save() { try { localStorage.setItem("balance-v1", JSON.stringify(state)); } catch (e) {} }
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -345,7 +408,7 @@ $("#sliders").addEventListener("input", (e) => {
 $("#reset").addEventListener("click", () => {
   state.areas = JSON.parse(JSON.stringify(DEFAULT_AREAS));
   state.goals = JSON.parse(JSON.stringify(DEFAULT_GOALS));
-  state.money = JSON.parse(JSON.stringify(DEFAULT_MONEY)); $("#budget").value = state.money.budget || "";
+  state.money = JSON.parse(JSON.stringify(DEFAULT_MONEY)); state.screen = { limit: 180, days: {} }; $("#budget").value = state.money.budget || "";
   save(); buildSliders(); drawAll();
 });
 
@@ -405,7 +468,9 @@ $("#importFile").addEventListener("change", (e) => {
       const d = JSON.parse(r.result).data;
       if (!d || !Array.isArray(d.areas) || !Array.isArray(d.goals)) throw new Error("bad");
       if (!d.money || !Array.isArray(d.money.items)) d.money = JSON.parse(JSON.stringify(DEFAULT_MONEY));
-      state = d; save(); buildSliders(); $("#budget").value = state.money.budget || ""; drawAll();
+      if (!d.screen || typeof d.screen.days !== "object") d.screen = { limit: 180, days: {} };
+      if (!d.theme) d.theme = "auto";
+      state = d; applyTheme(); save(); buildSliders(); $("#budget").value = state.money.budget || ""; drawAll();
       $("#dataMsg").textContent = "Копію завантажено.";
     } catch (err) { $("#dataMsg").textContent = "Це не схоже на файл копії. Обери файл balans-kopiya-….json."; }
     e.target.value = "";
@@ -467,6 +532,76 @@ $("#itemForm").addEventListener("submit", (e) => {
   save(); drawMoney();
 });
 
+/* ---------- theme ---------- */
+$("#themeSeg").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-theme-set]"); if (!b) return;
+  state.theme = b.dataset.themeSet; save(); applyTheme();
+});
+
+/* ---------- screen time ---------- */
+const WD = ["нд", "пн", "вт", "ср", "чт", "пт", "сб"];
+const dkey = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const fmtT = (m) => { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h ? (r ? h + " г " + r + " хв" : h + " г") : r + " хв"; };
+function fillTimeInputs() {
+  const v = state.screen.days[$("#tDate").value];
+  $("#tH").value = v == null ? "" : Math.floor(v / 60);
+  $("#tM").value = v == null ? "" : v % 60;
+}
+function drawTime() {
+  const sc = state.screen, now = new Date(), tv = sc.days[dkey(now)];
+  $("#todayBig").textContent = tv == null ? "—" : fmtT(tv);
+  const bar = $("#todayBar");
+  bar.style.width = (tv == null ? 0 : Math.min(100, (tv / sc.limit) * 100)) + "%";
+  bar.style.background = tv != null && tv > sc.limit ? "var(--bad)" : "var(--cur)";
+  $("#todayNote").textContent = tv == null ? "На сьогодні ще нічого не записано." : tv <= sc.limit ? "У межах ліміту, лишилось " + fmtT(sc.limit - tv) + "." : "Понад ліміт на " + fmtT(tv - sc.limit) + ".";
+  $("#limit").value = sc.limit; $("#limitOut").textContent = fmtT(sc.limit);
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+    days.push({ l: WD[d.getDay()], v: sc.days[dkey(d)], t: i === 0 });
+  }
+  const rec = days.filter((x) => x.v != null);
+  const maxV = Math.max(sc.limit, 60, ...rec.map((x) => x.v));
+  const stepH = maxV > 360 ? 2 : 1, topH = Math.ceil(maxV / 60 / stepH) * stepH, top = topH * 60;
+  const W = 340, H = 190, pl = 28, pr = 6, pt = 14, pb = 24, sw = (W - pl - pr) / 7, bw = 26, ph = H - pt - pb;
+  const Y = (v) => (pt + ph * (1 - v / top)).toFixed(1);
+  let g = `<text x="${pl - 5}" y="7" text-anchor="end">год</text>`;
+  for (let h = 0; h <= topH; h += stepH) g += `<line x1="${pl}" x2="${W - pr}" y1="${Y(h * 60)}" y2="${Y(h * 60)}" stroke="var(--line)" stroke-width="1"/><text x="${pl - 5}" y="${(+Y(h * 60) + 3).toFixed(1)}" text-anchor="end">${h}</text>`;
+  g += `<line x1="${pl}" x2="${W - pr}" y1="${Y(sc.limit)}" y2="${Y(sc.limit)}" stroke="var(--tgt)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  days.forEach((d, i) => {
+    const cx = pl + sw * i + sw / 2;
+    if (d.v != null) {
+      const y = +Y(d.v);
+      g += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${y}" width="${bw}" height="${Math.max(2, +Y(0) - y).toFixed(1)}" rx="5" fill="${d.v > sc.limit ? "var(--bad)" : "var(--cur)"}"/>`;
+      g += `<text x="${cx.toFixed(1)}" y="${(y - 4).toFixed(1)}" text-anchor="middle" style="fill:var(--fg)">${(d.v / 60).toFixed(1).replace(".", ",")}</text>`;
+    } else g += `<circle cx="${cx.toFixed(1)}" cy="${(+Y(0) - 3).toFixed(1)}" r="2" fill="var(--muted)"/>`;
+    g += `<text x="${cx.toFixed(1)}" y="${H - 7}" text-anchor="middle"${d.t ? ' style="fill:var(--fg);font-weight:700"' : ""}>${d.l}</text>`;
+  });
+  $("#weekChart").innerHTML = g;
+  const avg = rec.length ? rec.reduce((t, x) => t + x.v, 0) / rec.length : null;
+  $("#tAvg").textContent = avg == null ? "—" : fmtT(avg);
+  $("#tBest").textContent = rec.length ? fmtT(Math.min(...rec.map((x) => x.v))) : "—";
+  $("#tOk").textContent = rec.length ? rec.filter((x) => x.v <= sc.limit).length + " з " + rec.length : "—";
+  $("#timeHint").innerHTML = rec.length >= 3 && avg > sc.limit
+    ? `Середнє на ${fmtT(avg - sc.limit)} більше за ліміт. <button class="btn ghost" type="button" id="timeGoal">Поставити ціль →</button>`
+    : rec.length < 3 ? "Запиши хоча б 3 дні, і тут з'являться підказки." : "Ти в межах ліміту.";
+}
+$("#tDate").value = dkey(new Date()); $("#tDate").max = dkey(new Date());
+$("#tDate").addEventListener("change", fillTimeInputs);
+$("#saveTime").addEventListener("click", () => {
+  const h = parseInt($("#tH").value, 10), m = parseInt($("#tM").value, 10);
+  if (isNaN(h) && isNaN(m)) return;
+  const total = (isNaN(h) ? 0 : h) * 60 + (isNaN(m) ? 0 : m);
+  if (total < 0 || total > 1440 || !$("#tDate").value) return;
+  state.screen.days[$("#tDate").value] = total; save(); drawTime(); fillTimeInputs();
+});
+$("#clearTime").addEventListener("click", () => { delete state.screen.days[$("#tDate").value]; save(); drawTime(); fillTimeInputs(); });
+$("#limit").addEventListener("input", (e) => { state.screen.limit = +e.target.value; save(); drawTime(); });
+$("#timeHint").addEventListener("click", (e) => {
+  if (!e.target.closest("#timeGoal")) return;
+  showTab("goals"); $("#goalArea").value = "rest"; $("#goalTitle").value = "Екранний час до " + fmtT(state.screen.limit) + " на день"; $("#goalTitle").focus();
+});
+
 /* ---------- tabs ---------- */
 function showTab(name) {
   document.querySelectorAll(".tab").forEach((t) => (t.hidden = t.id !== "tab-" + name));
@@ -475,8 +610,8 @@ function showTab(name) {
 }
 document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
 
-function drawAll() { drawRadar(); drawSummary(); drawGoals(); drawMoney(); }
-buildSliders(); drawAll();
+function drawAll() { drawRadar(); drawSummary(); drawGoals(); drawMoney(); drawTime(); }
+buildSliders(); drawAll(); fillTimeInputs();
 </script>
 
 <script>
