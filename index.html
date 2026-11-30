@@ -173,6 +173,23 @@ nav button[aria-selected="true"] { color: var(--cur); background: var(--surface-
 .set-block { display: flex; flex-direction: column; gap: 10px; }
 .set-block + .set-block { margin-top: 22px; }
 select { appearance: auto; }
+.donutwrap { display: flex; justify-content: center; margin: 10px 0 14px; }
+.donut { width: 190px; max-width: 70%; height: auto; }
+.donut .dn1 { font-family: var(--font-display); font-size: 15px; font-weight: 500; fill: var(--fg); }
+.donut .dn2 { font-family: var(--font-body); font-size: 10px; font-weight: 600; fill: var(--muted); }
+.seg-row { padding: 12px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.seg-row:first-child { border-top: 0; padding-top: 0; }
+.seg-top { display: flex; align-items: center; gap: 10px; }
+.seg-top .nm { font-weight: 600; flex: 1; min-width: 0; }
+.seg-top .am { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.seg-ctl { display: grid; grid-template-columns: 70px auto 1fr; align-items: center; gap: 8px; }
+.seg-ctl input.pct { min-height: 40px; padding: 8px 10px; text-align: right; }
+.seg-sp { margin: 0; min-height: 1em; }
+.imp-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.imp-row .nm { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.imp-row .am { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.warnline { color: var(--bad); }
 .pal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .swatch { height: 40px; padding: 0; border-radius: 10px; border: 2px solid var(--line); cursor: pointer; }
 .swatch[aria-pressed="true"] { outline: 3px solid var(--fg); outline-offset: 2px; border-color: transparent; }
@@ -213,6 +230,29 @@ select { appearance: auto; }
   </section>
 
   <section class="tab" id="tab-money" hidden>
+    <div class="card" id="planCard">
+      <h2 data-i18n="plan.title"></h2>
+      <p class="sub" style="margin:-4px 0 12px" data-i18n="plan.hint"></p>
+      <div class="budget"><label for="income" data-i18n="plan.income"></label><input type="number" id="income" inputmode="decimal" min="0" step="1" placeholder="0"></div>
+      <div class="donutwrap"><svg class="donut" id="donut" viewBox="0 0 160 160" role="img" data-i18n-aria="plan.title"></svg></div>
+      <div id="segs"></div>
+      <p class="sub" id="pctNote" style="margin:8px 0 0"></p>
+      <div class="two" style="margin-top:12px">
+        <button class="btn line" type="button" id="pctReset" data-i18n="plan.reset"></button>
+        <button class="btn line" type="button" id="newMonth" data-i18n="plan.newMonth"></button>
+      </div>
+      <p class="sub" style="margin:8px 0 0" data-i18n="plan.newMonthHint"></p>
+    </div>
+    <div class="card" id="impCard">
+      <h2 data-i18n="imp.title"></h2>
+      <p class="sub" style="margin:-4px 0 12px" data-i18n="imp.hint"></p>
+      <div id="impSum"></div>
+      <form id="impForm" class="form" style="margin-top:12px">
+        <input type="text" id="impTitle" data-i18n-ph="imp.name" maxlength="40" autocomplete="off" required>
+        <div class="two"><input type="number" id="impAmt" inputmode="decimal" min="0" step="0.5" required data-i18n-ph="imp.amount"><button class="btn" type="submit" data-i18n="imp.add"></button></div>
+      </form>
+      <div id="impList" style="margin-top:8px"></div>
+    </div>
     <div class="card">
       <h2 data-i18n="money.have"></h2>
       <div class="budget"><label for="budget" data-i18n="money.budget"></label><input type="number" id="budget" inputmode="decimal" min="0" step="1" placeholder="0"></div>
@@ -230,6 +270,7 @@ select { appearance: auto; }
         <label><span data-i18n="money.to"></span><input type="number" id="itemMax" inputmode="decimal" min="0" step="0.5"></label>
       </div>
       <label><span class="sub" style="display:block;margin-bottom:4px" data-i18n="money.sphere"></span><select id="itemArea"></select></label>
+      <label><span class="sub" style="display:block;margin-bottom:4px" data-i18n="money.segment"></span><select id="itemSeg"></select></label>
       <button class="btn" type="submit" data-i18n="money.add"></button>
     </form>
   </section>
@@ -296,6 +337,14 @@ select { appearance: auto; }
           <button type="button" data-theme-set="dark" aria-pressed="false" data-i18n="set.themeDark"></button>
           <button type="button" data-theme-set="light" aria-pressed="false" data-i18n="set.themeLight"></button>
         </div>
+      </div>
+      <div class="set-block">
+        <h2 data-i18n="mode.title"></h2>
+        <div class="seg" id="modeSeg" style="grid-template-columns:repeat(2,1fr)">
+          <button type="button" data-mode="adult" aria-pressed="true" data-i18n="mode.adult"></button>
+          <button type="button" data-mode="kid" aria-pressed="false" data-i18n="mode.kid"></button>
+        </div>
+        <p class="sub" id="modeHint" style="margin:0"></p>
       </div>
       <div class="set-block">
         <h2 data-i18n="set.palette"></h2>
@@ -424,6 +473,42 @@ const D = {
   "set.themeLight": ["Світла", "Светлая", "Chiaro", "Light"],
   "set.palette": ["Кольори", "Цвета", "Colori", "Colors"],
   "set.paletteDefault": ["За замовчуванням", "По умолчанию", "Predefinito", "Default"],
+  "plan.title": ["Дохід на місяць", "Доход на месяц", "Entrata mensile", "Monthly income"],
+  "plan.income": ["Дохід, €", "Доход, €", "Entrata, €", "Income, €"],
+  "plan.hint": ["Впиши суму, яку отримуєш за місяць: зарплату чи кишенькові. Додаток розділить її за відсотками.", "Впиши сумму, которую получаешь за месяц: зарплату или карманные. Приложение разделит её по процентам.", "Scrivi quanto ricevi al mese: stipendio o paghetta. L'app la dividerà in percentuali.", "Enter what you receive each month: salary or pocket money. The app splits it by percentages."],
+  "plan.perMonth": ["на місяць", "в месяц", "al mese", "per month"],
+  "plan.spent": ["заплановано {x}", "запланировано {x}", "previsto {x}", "planned {x}"],
+  "plan.total": ["Разом: {x}%", "Итого: {x}%", "Totale: {x}%", "Total: {x}%"],
+  "plan.totalBad": ["Разом {x}%, а має бути 100%", "Итого {x}%, а должно быть 100%", "Totale {x}%, dovrebbe essere 100%", "Total {x}%, should be 100%"],
+  "plan.reset": ["Стандартні %", "Стандартные %", "% standard", "Default %"],
+  "plan.newMonth": ["Новий місяць", "Новый месяц", "Nuovo mese", "New month"],
+  "plan.newMonthSure": ["Точно? Натисни ще раз", "Точно? Нажми ещё раз", "Sicuro? Tocca di nuovo", "Sure? Tap again"],
+  "plan.newMonthHint": ["«Новий місяць» прибирає оплачені витрати та список імпульсивних покупок.", "«Новый месяц» убирает оплаченные расходы и список импульсивных покупок.", "«Nuovo mese» rimuove le spese pagate e l'elenco degli acquisti impulsivi.", "“New month” removes paid expenses and the impulse purchases list."],
+  "plan.noIncome": ["Впиши дохід, щоб побачити суми.", "Впиши доход, чтобы увидеть суммы.", "Inserisci l'entrata per vedere gli importi.", "Enter your income to see the amounts."],
+  "imp.title": ["Імпульсивні покупки", "Импульсивные покупки", "Acquisti impulsivi", "Impulse purchases"],
+  "imp.hint": ["Купив не за планом? Запиши сюди, і сума піде з розваг.", "Купил не по плану? Запиши сюда, и сумма уйдёт из развлечений.", "Hai comprato fuori programma? Scrivilo qui e l'importo verrà tolto dallo svago.", "Bought something unplanned? Log it here and it comes out of your fun money."],
+  "imp.left": ["Залишилось на розваги", "Осталось на развлечения", "Rimasto per lo svago", "Left for fun"],
+  "imp.over": ["Перевищено ліміт на розваги", "Превышен лимит на развлечения", "Superato il limite per lo svago", "Over the fun limit"],
+  "imp.name": ["Що купив", "Что купил", "Cosa hai comprato", "What you bought"],
+  "imp.amount": ["Сума, €", "Сумма, €", "Importo, €", "Amount, €"],
+  "imp.add": ["Додати", "Добавить", "Aggiungi", "Add"],
+  "imp.empty": ["Поки без імпульсивних покупок. Так тримати.", "Пока без импульсивных покупок. Так держать.", "Nessun acquisto impulsivo per ora. Continua così.", "No impulse purchases yet. Keep it up."],
+  "mode.title": ["Режим", "Режим", "Modalità", "Mode"],
+  "mode.adult": ["Дорослий", "Взрослый", "Adulto", "Adult"],
+  "mode.kid": ["Дитина", "Ребёнок", "Ragazzo", "Kid"],
+  "mode.adultHint": ["Бюджет 55 / 5 / 10 / 15 / 15: обов'язкове, розваги, борги й інвестиції, короткі цілі, довгі цілі.", "Бюджет 55 / 5 / 10 / 15 / 15: обязательное, развлечения, долги и инвестиции, короткие цели, длинные цели.", "Budget 55 / 5 / 10 / 15 / 15: spese obbligatorie, svago, debiti e investimenti, obiettivi a breve, obiettivi a lungo.", "Budget 55 / 5 / 10 / 15 / 15: essentials, fun, debt and investing, short-term goals, long-term goals."],
+  "mode.kidHint": ["Без оренди й продуктів: потрібне, розваги, накопичення на велику ціль, подарунки й запас.", "Без аренды и продуктов: нужное, развлечения, накопления на большую цель, подарки и запас.", "Senza affitto e spesa: necessario, svago, risparmio per un grande obiettivo, regali e scorta.", "No rent or groceries: needs, fun, saving for a big goal, gifts and spare."],
+  "seg.need": ["Обов'язкові витрати", "Обязательные расходы", "Spese obbligatorie", "Essentials"],
+  "seg.fun": ["Розваги", "Развлечения", "Svago", "Fun"],
+  "seg.debt": ["Борги й інвестиції", "Долги и инвестиции", "Debiti e investimenti", "Debt & investing"],
+  "seg.short": ["Короткострокові цілі", "Краткосрочные цели", "Obiettivi a breve termine", "Short-term goals"],
+  "seg.long": ["Довгострокові цілі й інвестиції", "Долгосрочные цели и инвестиции", "Obiettivi a lungo termine e investimenti", "Long-term goals & investing"],
+  "seg.knd": ["Потрібне (проїзд, обіди)", "Нужное (проезд, обеды)", "Necessario (trasporti, pranzi)", "Needs (transport, lunch)"],
+  "seg.kfun": ["Розваги й хотілки", "Развлечения и хотелки", "Svago e sfizi", "Fun & wants"],
+  "seg.kgoal": ["Накопичення на велику ціль", "Накопления на большую цель", "Risparmio per un grande obiettivo", "Saving for a big goal"],
+  "seg.kspare": ["Подарунки й запас", "Подарки и запас", "Regali e scorta", "Gifts & spare"],
+  "money.segment": ["Частина бюджету", "Часть бюджета", "Parte del budget", "Budget part"],
+  "money.noSeg": ["Без частини", "Без части", "Nessuna parte", "No part"],
   "set.data": ["Мої дані", "Мои данные", "I miei dati", "My data"],
   "set.dataHint": [
     "Збережи копію, щоб не втратити оцінки, цілі й витрати, або перенести їх на інший телефон.",
@@ -461,6 +546,11 @@ const DEFAULT_GOALS = [
   { id: 3, titleKey: "goal.offline", area: "rest", progress: 0, done: false }
 ];
 const DEFAULT_MONEY = { budget: 0, items: [] };
+const SEGS = { adult: ["need", "fun", "debt", "short", "long"], kid: ["knd", "kfun", "kgoal", "kspare"] };
+const DEF_PCT = { adult: [55, 5, 10, 15, 15], kid: [20, 30, 40, 10] };
+const FUN = { adult: "fun", kid: "kfun" };
+const SEGCOL = ["var(--cur)", "var(--tgt)", "color-mix(in srgb, var(--cur) 50%, var(--fg))", "color-mix(in srgb, var(--tgt) 50%, var(--fg))", "var(--muted)"];
+const defPlan = () => ({ income: 0, adult: DEF_PCT.adult.slice(), kid: DEF_PCT.kid.slice() });
 const clone = (o) => JSON.parse(JSON.stringify(o));
 let state;
 try { state = JSON.parse(localStorage.getItem("balance-v1")); } catch (e) { state = null; }
@@ -470,6 +560,9 @@ if (!state.screen) state.screen = { limit: 180, days: {} };
 if (!state.theme) state.theme = "auto";
 if (!state.lang) state.lang = "auto";
 if (state.palette == null) state.palette = -1;
+if (!state.plan) state.plan = defPlan();
+if (!state.mode) state.mode = "adult";
+if (!Array.isArray(state.impulse)) state.impulse = [];
 function save() { try { localStorage.setItem("balance-v1", JSON.stringify(state)); } catch (e) {} }
 
 const $ = (s) => document.querySelector(s);
@@ -591,6 +684,7 @@ function drawRadar() {
   $("#radar").innerHTML = s;
 }
 
+const dkey = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 /* ---------- money helpers ---------- */
 const eur = (n) => (Math.round(n * 100) / 100).toLocaleString(LOC[LANG], { maximumFractionDigits: 2 }) + " €";
 const rng = (a, b) => (a === b ? eur(a) : eur(a) + " – " + eur(b));
@@ -709,6 +803,7 @@ function drawMoney() {
         <button class="btn sm ghost" data-mact="del" data-id="${i.id}">${esc(t("common.delete"))}</button>
       </div>
     </div>`).join("") : `<p class="empty">${esc(t("money.empty"))}</p>`;
+  if (typeof drawPlan === "function" && $("#segs")) drawPlan(false);
 }
 $("#budget").value = state.money.budget || "";
 $("#budget").addEventListener("input", (e) => { state.money.budget = Math.max(0, parseFloat(e.target.value) || 0); save(); drawMoney(); });
@@ -724,13 +819,102 @@ $("#itemForm").addEventListener("submit", (e) => {
   const v = $("#itemTitle").value.trim(), a = parseFloat($("#itemMin").value);
   if (!v || isNaN(a)) return;
   let b = parseFloat($("#itemMax").value); if (isNaN(b) || b < a) b = a;
-  state.money.items.push({ id: Date.now(), title: v, min: a, max: b, paid: false, area: $("#itemArea").value });
+  state.money.items.push({ id: Date.now(), title: v, min: a, max: b, paid: false, area: $("#itemArea").value, seg: $("#itemSeg").value });
   $("#itemTitle").value = ""; $("#itemMin").value = ""; $("#itemMax").value = "";
   save(); drawMoney();
 });
 
+/* ---------- monthly plan (donut) + impulse purchases ---------- */
+const curKeys = () => SEGS[state.mode], curPct = () => state.plan[state.mode];
+function segSpent(key) {
+  let x = state.money.items.filter((i) => i.seg === key).reduce((a, i) => a + i.max, 0);
+  if (key === FUN[state.mode]) x += state.impulse.reduce((a, i) => a + i.amount, 0);
+  return x;
+}
+function segInfo(i) {
+  const inc = state.plan.income || 0, key = curKeys()[i], alloc = (inc * curPct()[i]) / 100, sp = segSpent(key);
+  return { key, alloc, sp, over: inc > 0 && sp > alloc, w: alloc > 0 ? Math.min(100, (sp / alloc) * 100) : sp > 0 ? 100 : 0 };
+}
+function fillSegSelect() {
+  const sel = $("#itemSeg"), keep = sel.value;
+  sel.innerHTML = `<option value="">${esc(t("money.noSeg"))}</option>` + curKeys().map((k) => `<option value="${k}">${esc(t("seg." + k))}</option>`).join("");
+  sel.value = keep;
+}
+function applyMode() {
+  document.querySelectorAll("#modeSeg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)));
+  $("#modeHint").textContent = t(state.mode === "kid" ? "mode.kidHint" : "mode.adultHint");
+}
+function drawPlan(force) {
+  const keys = curKeys(), pct = curPct(), inc = state.plan.income || 0, tot = pct.reduce((a, v) => a + v, 0);
+  const r = 60, C = 2 * Math.PI * r; let off = 0;
+  let g = `<circle cx="80" cy="80" r="${r}" fill="none" stroke-width="24" style="stroke:var(--surface-2)"/>`;
+  if (tot > 0) keys.forEach((k, i) => {
+    const len = (C * pct[i]) / tot, dash = Math.max(0, len - 1.5);
+    if (len > 0) g += `<circle cx="80" cy="80" r="${r}" fill="none" stroke-width="24" style="stroke:${SEGCOL[i]}" stroke-dasharray="${dash.toFixed(2)} ${(C - dash).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 80 80)"/>`;
+    off += len;
+  });
+  g += `<text class="dn1" x="80" y="78" text-anchor="middle">${inc ? esc(eur(inc)) : "—"}</text><text class="dn2" x="80" y="94" text-anchor="middle">${esc(t("plan.perMonth"))}</text>`;
+  $("#donut").innerHTML = g;
+  const box = $("#segs");
+  if (force || box.children.length !== keys.length) {
+    box.innerHTML = keys.map((k, i) => `
+      <div class="seg-row">
+        <div class="seg-top"><i class="dot" style="background:${SEGCOL[i]}"></i><span class="nm">${esc(t("seg." + k))}</span><b class="am"></b></div>
+        <div class="seg-ctl"><input type="number" class="pct" data-i="${i}" inputmode="decimal" min="0" max="100" step="1" value="${pct[i]}" aria-label="${esc(t("seg." + k))} %"><span class="sub">%</span><div class="bar"><div class="c"></div></div></div>
+        <p class="sub seg-sp"></p>
+      </div>`).join("");
+  }
+  [...box.children].forEach((row, i) => {
+    const d = segInfo(i);
+    row.querySelector(".am").textContent = inc ? eur(d.alloc) : "—";
+    const c = row.querySelector(".bar .c"); c.style.width = d.w + "%"; c.style.background = d.over ? "var(--bad)" : SEGCOL[i];
+    row.querySelector(".seg-sp").textContent = d.sp > 0 ? t("plan.spent", { x: eur(d.sp) }) : "";
+  });
+  const note = $("#pctNote"); note.className = "sub" + (tot !== 100 ? " warnline" : ""); note.style.margin = "8px 0 0";
+  note.textContent = tot !== 100 ? t("plan.totalBad", { x: Math.round(tot * 10) / 10 }) : inc ? "" : t("plan.noIncome");
+  drawImp();
+}
+function drawImp() {
+  const key = FUN[state.mode], i = curKeys().indexOf(key), inc = state.plan.income || 0;
+  const alloc = (inc * curPct()[i]) / 100, sp = segSpent(key);
+  $("#impSum").innerHTML = inc <= 0 ? `<p class="sub" style="margin:0">${esc(t("plan.noIncome"))}</p>`
+    : sp <= alloc ? `<div class="big ok">${esc(eur(alloc - sp))}</div><p class="sub" style="margin:0">${esc(t("imp.left"))}</p>`
+    : `<div class="big warn">${esc(eur(sp - alloc))}</div><p class="sub" style="margin:0">${esc(t("imp.over"))}</p>`;
+  $("#impList").innerHTML = state.impulse.length ? state.impulse.slice().reverse().map((x) => `
+    <div class="imp-row"><span class="nm">${esc(x.title)}</span><span class="am">${esc(eur(x.amount))}</span>
+    <button class="btn sm ghost" type="button" data-imp-del="${x.id}">${esc(t("common.delete"))}</button></div>`).join("") : `<p class="empty" style="margin:0">${esc(t("imp.empty"))}</p>`;
+}
+$("#income").value = state.plan.income || "";
+$("#income").addEventListener("input", (e) => { state.plan.income = Math.max(0, parseFloat(e.target.value) || 0); save(); drawPlan(false); });
+$("#segs").addEventListener("input", (e) => {
+  const el = e.target; if (!el.classList.contains("pct")) return;
+  curPct()[+el.dataset.i] = Math.min(100, Math.max(0, parseFloat(el.value) || 0)); save(); drawPlan(false);
+});
+$("#pctReset").addEventListener("click", () => { state.plan[state.mode] = DEF_PCT[state.mode].slice(); save(); drawPlan(true); });
+let nmTimer = null;
+$("#newMonth").addEventListener("click", (e) => {
+  const b = e.currentTarget;
+  if (!nmTimer) { b.textContent = t("plan.newMonthSure"); nmTimer = setTimeout(() => { nmTimer = null; b.textContent = t("plan.newMonth"); }, 4000); return; }
+  clearTimeout(nmTimer); nmTimer = null; b.textContent = t("plan.newMonth");
+  state.money.items = state.money.items.filter((x) => !x.paid); state.impulse = []; save(); drawMoney();
+});
+$("#impForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const v = $("#impTitle").value.trim(), a = parseFloat($("#impAmt").value);
+  if (!v || isNaN(a) || a < 0) return;
+  state.impulse.push({ id: Date.now(), title: v, amount: a, date: dkey(new Date()) });
+  $("#impTitle").value = ""; $("#impAmt").value = ""; save(); drawPlan(false);
+});
+$("#impList").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-imp-del]"); if (!b) return;
+  state.impulse = state.impulse.filter((x) => x.id !== +b.dataset.impDel); save(); drawPlan(false);
+});
+$("#modeSeg").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-mode]"); if (!b) return;
+  state.mode = b.dataset.mode; save(); refreshAll();
+});
+
 /* ---------- screen time ---------- */
-const dkey = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const fmtT = (m) => { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h ? (r ? h + " " + t("u.h") + " " + r + " " + t("u.m") : h + " " + t("u.h")) : r + " " + t("u.m"); };
 function fillTimeInputs() {
   const v = state.screen.days[$("#tDate").value];
@@ -820,6 +1004,9 @@ $("#importFile").addEventListener("change", (e) => {
       if (!d.theme) d.theme = "auto";
       if (!d.lang) d.lang = "auto";
       if (d.palette == null) d.palette = -1;
+      if (!d.plan) d.plan = defPlan();
+      if (!d.mode) d.mode = "adult";
+      if (!Array.isArray(d.impulse)) d.impulse = [];
       state = d; save(); LANG = resolveLang(); applyTheme(); refreshAll();
       $("#budget").value = state.money.budget || "";
       $("#dataMsg").textContent = t("set.imported");
@@ -830,7 +1017,7 @@ $("#importFile").addEventListener("change", (e) => {
 });
 $("#reset").addEventListener("click", () => {
   state.areas = clone(DEFAULT_AREAS); state.goals = clone(DEFAULT_GOALS);
-  state.money = clone(DEFAULT_MONEY); state.screen = { limit: 180, days: {} };
+  state.money = clone(DEFAULT_MONEY); state.screen = { limit: 180, days: {} }; state.plan = defPlan(); state.impulse = [];
   $("#budget").value = ""; save(); refreshAll();
 });
 
@@ -844,7 +1031,7 @@ function showTab(name) {
 document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
 
 function drawAll() { drawRadar(); drawSummary(); drawGoals(); drawMoney(); drawTime(); }
-function refreshAll() { applyI18n(); buildSliders(); drawAll(); fillTimeInputs(); }
+function refreshAll() { applyI18n(); applyMode(); fillSegSelect(); buildSliders(); drawAll(); drawPlan(true); fillTimeInputs(); $("#income").value = state.plan.income || ""; }
 refreshAll();
 </script>
 <script>
