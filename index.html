@@ -173,6 +173,9 @@ nav button[aria-selected="true"] { color: var(--cur); background: var(--surface-
 .set-block { display: flex; flex-direction: column; gap: 10px; }
 .set-block + .set-block { margin-top: 22px; }
 select { appearance: auto; }
+.pal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.swatch { height: 40px; padding: 0; border-radius: 10px; border: 2px solid var(--line); cursor: pointer; }
+.swatch[aria-pressed="true"] { outline: 3px solid var(--fg); outline-offset: 2px; border-color: transparent; }
 </style>
 </head>
 <body>
@@ -295,6 +298,10 @@ select { appearance: auto; }
         </div>
       </div>
       <div class="set-block">
+        <h2 data-i18n="set.palette"></h2>
+        <div class="pal" id="palGrid"></div>
+      </div>
+      <div class="set-block">
         <h2 data-i18n="set.data"></h2>
         <p class="sub" style="margin:-4px 0 2px" data-i18n="set.dataHint"></p>
         <div class="two">
@@ -415,6 +422,8 @@ const D = {
   "set.themeAuto": ["Авто", "Авто", "Auto", "Auto"],
   "set.themeDark": ["Темна", "Тёмная", "Scuro", "Dark"],
   "set.themeLight": ["Світла", "Светлая", "Chiaro", "Light"],
+  "set.palette": ["Кольори", "Цвета", "Colori", "Colors"],
+  "set.paletteDefault": ["За замовчуванням", "По умолчанию", "Predefinito", "Default"],
   "set.data": ["Мої дані", "Мои данные", "I miei dati", "My data"],
   "set.dataHint": [
     "Збережи копію, щоб не втратити оцінки, цілі й витрати, або перенести їх на інший телефон.",
@@ -460,6 +469,7 @@ if (!state.money) state.money = clone(DEFAULT_MONEY);
 if (!state.screen) state.screen = { limit: 180, days: {} };
 if (!state.theme) state.theme = "auto";
 if (!state.lang) state.lang = "auto";
+if (state.palette == null) state.palette = -1;
 function save() { try { localStorage.setItem("balance-v1", JSON.stringify(state)); } catch (e) {} }
 
 const $ = (s) => document.querySelector(s);
@@ -493,16 +503,67 @@ function applyI18n() {
   const sel = $("#langSel");
   sel.innerHTML = `<option value="auto">${esc(t("set.langAuto"))}</option>` + LANGS.map((l) => `<option value="${l}">${NATIVE[l]}</option>`).join("");
   sel.value = state.lang;
+  drawPalette();
 }
 
-/* ---------- theme ---------- */
+/* ---------- theme + colour palettes ---------- */
+const PAL = [["#ffc6c4", "#f4a3a8", "#e38191", "#cc607d", "#ad466c", "#8b3058", "#672044"], ["#fbe6c5", "#f5ba98", "#ee8a82", "#dc7176", "#c8586c", "#9c3f5d", "#70284a"], ["#f6d2a9", "#f5b78e", "#f19c7c", "#ea8171", "#dd686c", "#ca5268", "#b13f65"], ["#ecda99", "#efc47e", "#f3ad6a", "#f7945d", "#f97b57", "#f66356", "#ef4d5a"], ["#fde0c5", "#facba6", "#f9b58b", "#f59e72", "#f2855d", "#ef6a4c", "#ec4a41"], ["#fef6b5", "#ffdd9a", "#ffc285", "#ffa679", "#fa8a76", "#f16d7a", "#e15384"], ["#e4f1e2", "#b4d9cc", "#89c0b6", "#63a6a0", "#448c8b", "#287274", "#0d585f"], ["#c4e6c3", "#96d2a4", "#6dbc90", "#4ca285", "#36877a", "#266b6e", "#1e4f60"], ["#d2fbd4", "#a5dbc2", "#7bbcb0", "#559c9e", "#3a7c89", "#235d72", "#123f5a"], ["#d3f2a3", "#97e196", "#6cc08b", "#4c9b82", "#227a79", "#0f5965", "#064050"], ["#f7feae", "#b7e6a6", "#7ccba2", "#46ada0", "#089099", "#00718b", "#045275"], ["#d1eeea", "#a8dbd9", "#85c4c9", "#68abb8", "#4f90a6", "#3b738f", "#2a5774"], ["#b0f2bc", "#89e8ac", "#67dba5", "#4cc8a3", "#38b2a3", "#2c98a0", "#267d98"], ["#f3dff7", "#e4c7f1", "#d1afe8", "#b998dd", "#9f82ce", "#826dba", "#63589f"], ["#f9ddda", "#f2b9c4", "#e697b9", "#ce78b3", "#ad5fad", "#834ba0", "#573b88"], ["#f3e79b", "#fac484", "#f8a07e", "#eb7f87", "#ce6693", "#a059a0", "#5c53a5"], ["#f3cbd3", "#eaa9bd", "#dd88ac", "#ca699d", "#b14d8e", "#91357d", "#6c2167"], ["#fcde9c", "#faa476", "#f0746e", "#e34f6e", "#dc3977", "#b9257b", "#7c1e6f"], ["#ede5cf", "#e0c2a2", "#d39c83", "#c2766f", "#a65461", "#813753", "#541f3f"]];
+const PROPS = ["--bg", "--surface", "--surface-2", "--line", "--fg", "--muted", "--cur", "--tgt"];
+const h2r = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+const r2h = (c) => "#" + c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+function r2hsl(c) {
+  const [r, g, b] = c.map((v) => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+  let h = 0, s = 0;
+  if (mx !== mn) { const d = mx - mn; s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h /= 6; }
+  return [h, s, l];
+}
+function hsl2r(h, s, l) {
+  if (s === 0) return [l * 255, l * 255, l * 255];
+  const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+  const f = (t) => { if (t < 0) t += 1; if (t > 1) t -= 1; return (t < 1 / 6 ? p + (q - p) * 6 * t : t < 1 / 2 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p) * 255; };
+  return [f(h + 1 / 3), f(h), f(h - 1 / 3)];
+}
+const lum = (c) => { const a = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2]; };
+const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+function fit(c, bg, min, dir) { let [h, s, l] = r2hsl(c), o = c, i = 0; while (contrast(o, bg) < min && i < 50) { l = Math.min(1, Math.max(0, l + dir * 0.02)); o = hsl2r(h, s, l); i++; } return o; }
+function palTokens(p, dark) {
+  const c = p.map(h2r), hs = c.map(r2hsl);
+  const h6 = hs[6][0], s6 = Math.min(hs[6][1], 0.5), h0 = hs[0][0], s0 = Math.min(hs[0][1], 0.8);
+  let bg, sf, s2, ln, fg, mu, cur, tg;
+  if (dark) {
+    bg = hsl2r(h6, s6 * 0.8, 0.07); sf = hsl2r(h6, s6 * 0.7, 0.115); s2 = hsl2r(h6, s6 * 0.65, 0.16); ln = hsl2r(h6, s6 * 0.55, 0.23);
+    fg = hsl2r(h0, Math.min(s0, 0.6) * 0.5, 0.94); mu = fit(hsl2r(h0, 0.18, 0.6), bg, 4.6, 1); cur = fit(c[3], bg, 4.6, 1); tg = fit(c[0], bg, 3.5, 1);
+  } else {
+    bg = hsl2r(h0, s0 * 0.6, 0.965); sf = hsl2r(h0, s0 * 0.5, 0.995); s2 = hsl2r(h0, s0 * 0.6, 0.925); ln = hsl2r(h0, s0 * 0.5, 0.85);
+    fg = hsl2r(h6, s6 * 0.7, 0.14); mu = fit(hsl2r(h6, 0.15, 0.42), bg, 4.6, -1); cur = fit(c[5], bg, 4.6, -1); tg = fit(c[2], bg, 3.2, -1);
+  }
+  return { "--bg": r2h(bg), "--surface": r2h(sf), "--surface-2": r2h(s2), "--line": r2h(ln), "--fg": r2h(fg), "--muted": r2h(mu), "--cur": r2h(cur), "--tgt": r2h(tg) };
+}
+function paintPalette(dark) {
+  const root = document.documentElement, i = state.palette;
+  if (i == null || i < 0 || !PAL[i]) { PROPS.forEach((k) => root.style.removeProperty(k)); return null; }
+  const tk = palTokens(PAL[i], dark); PROPS.forEach((k) => root.style.setProperty(k, tk[k])); return tk["--bg"];
+}
 function applyTheme() {
   const th = state.theme || "auto", r = document.documentElement;
   if (th === "auto") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", th);
   const dark = th === "dark" || (th === "auto" && !matchMedia("(prefers-color-scheme: light)").matches);
-  const m = document.getElementById("themeColor"); if (m) m.setAttribute("content", dark ? "#0d1017" : "#f4f5f9");
+  const pbg = paintPalette(dark);
+  const m = document.getElementById("themeColor"); if (m) m.setAttribute("content", pbg || (dark ? "#0d1017" : "#f4f5f9"));
   document.querySelectorAll("#themeSeg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeSet === th)));
+  document.querySelectorAll("#palGrid button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.pal === state.palette)));
 }
+const grad = (cols) => "linear-gradient(90deg," + cols.map((c, k) => `${c} ${((k * 100) / cols.length).toFixed(2)}% ${(((k + 1) * 100) / cols.length).toFixed(2)}%`).join(",") + ")";
+function drawPalette() {
+  const tiles = [`<button type="button" class="swatch" data-pal="-1" aria-label="${esc(t("set.paletteDefault"))}" style="background:${grad(["#0d1017", "#8b9bff", "#f0b45b", "#2a303d"])}"></button>`];
+  PAL.forEach((p, i) => tiles.push(`<button type="button" class="swatch" data-pal="${i}" aria-label="${esc(t("set.palette"))} ${i + 1}" style="background:${grad(p)}"></button>`));
+  $("#palGrid").innerHTML = tiles.join("");
+  applyTheme();
+}
+$("#palGrid").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-pal]"); if (!b) return;
+  state.palette = +b.dataset.pal; save(); applyTheme();
+});
 applyTheme();
 try { matchMedia("(prefers-color-scheme: light)").addEventListener("change", applyTheme); } catch (e) {}
 
@@ -758,6 +819,7 @@ $("#importFile").addEventListener("change", (e) => {
       if (!d.screen || typeof d.screen.days !== "object") d.screen = { limit: 180, days: {} };
       if (!d.theme) d.theme = "auto";
       if (!d.lang) d.lang = "auto";
+      if (d.palette == null) d.palette = -1;
       state = d; save(); LANG = resolveLang(); applyTheme(); refreshAll();
       $("#budget").value = state.money.budget || "";
       $("#dataMsg").textContent = t("set.imported");
